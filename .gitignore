@@ -1,0 +1,5 @@
+*.o
+build/
+app
+gerador
+*.csv
