@@ -1,0 +1,14 @@
+6 7
+0 Manaus
+1 Manacapuru
+2 Coari
+3 Tefe
+4 Parintins
+5 Itacoatiara
+0 1 84 4 1200 N
+1 2 280 14 3500 N
+2 3 160 9 2100 N
+0 9 270 10 3000 N
+5 4 200 9 2600 N
+3 2 160 7 1900 D
+0 4 420 18 5200 N
