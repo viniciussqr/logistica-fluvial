@@ -1,10 +1,15 @@
 #include <iostream>
 #include <string>
+#include "mochila.h"
 
 // Função auxiliar provisória para exibir um aviso nas funcionalidades ainda não criadas.
 // 'static' limita a visibilidade desta função apenas a este arquivo (main.cpp).
 static void naoImplementado(const char* nome) {
     std::cout << "[" << nome << "] ainda nao implementado\n";
+}
+
+static void EmExecucao(const char* nome) {
+    std::cout << "[" << nome << "] está sendo implementado\n";
 }
 
 int main() {
@@ -47,7 +52,7 @@ int main() {
             case 3: naoImplementado("RF3"); break;
             case 4: naoImplementado("RF4"); break;
             case 5: naoImplementado("RF5"); break;
-            case 6: naoImplementado("RF6"); break;
+            case 6: EmExecucao("RF6"); break;
             case 7: naoImplementado("RF7"); break;
             case 8: naoImplementado("RF8"); break;
             case 0: break;
