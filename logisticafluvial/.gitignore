@@ -3,3 +3,6 @@ build/
 app
 gerador
 *.csv
+.idea/
+src/main
+dados/grande_*
