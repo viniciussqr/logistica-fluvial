@@ -5,6 +5,112 @@ Sistema de linha de comando desenvolvido para planejar e gerenciar a logística 
 Projeto final da disciplina **Estrutura de Dados Avançada**, do 3º período do curso de Bacharelado em Ciência da Computação.
 
 ---
+# 🧩 Funcionalidades
+
+O sistema RioLog contempla sete requisitos funcionais (RF1 a RF7), que envolvem a representação e análise de redes fluviais, aplicação de algoritmos de grafos, gerenciamento de pedidos, otimização de cargas e busca de informações.
+
+### RF1 — Representação da rede fluvial
+
+Implementação da estrutura de grafo para representar os portos e as rotas da rede de transporte fluvial.
+
+**Implementações:**
+- Estrutura de grafo utilizando listas de adjacência.
+- Cadastro e representação de portos e rotas.
+- Representação de rotas dirigidas e não dirigidas.
+- Armazenamento das informações de distância, tempo e custo das rotas.
+- Exibição da quantidade de vértices e arestas.
+- Cálculo e exibição dos graus de entrada e saída dos portos.
+
+### RF2 — Busca em largura (BFS)
+
+Implementação do algoritmo Breadth-First Search (BFS) para encontrar o menor número de trechos entre dois portos da rede.
+
+**Implementações:**
+- Algoritmo BFS utilizando fila própria.
+- Busca do menor número de trechos entre dois portos.
+- Utilização do vetor de predecessores (`pred`).
+- Reconstrução e exibição do caminho encontrado.
+- Tratamento de situações em que não existe caminho entre os portos informados.
+
+### RF3 — Busca em profundidade (DFS)
+
+Implementação do algoritmo Depth-First Search (DFS) para analisar a conectividade e identificar propriedades da rede.
+
+**Implementações:**
+- DFS recursiva utilizando coloração dos vértices.
+- DFS iterativa utilizando pilha própria.
+- Identificação dos portos alcançáveis.
+- Identificação dos componentes conexos da rede não dirigida.
+- Detecção de ciclos dirigidos e apresentação de um ciclo encontrado.
+- Verificação da equivalência dos resultados entre as versões recursiva e iterativa.
+
+### RF4 — Union-Find e algoritmo de Kruskal
+
+Implementação da estrutura Union-Find e do algoritmo de Kruskal para determinar a árvore geradora mínima da rede, considerando os custos das rotas.
+
+**Implementações:**
+- Estrutura Union-Find para gerenciamento de conjuntos disjuntos.
+- Operações de criação de conjuntos, busca e união.
+- Otimização por Union-by-Rank.
+- Otimização por Path Compression.
+- Implementação do algoritmo de Kruskal.
+- Ordenação das arestas utilizando o MergeSort desenvolvido no projeto.
+- Seleção das arestas que compõem a árvore geradora mínima.
+- Cálculo e apresentação do custo total da rede.
+- Identificação de redes desconexas e apresentação da floresta geradora mínima.
+
+### RF5 — Heap e gerenciamento de pedidos
+
+Implementação de uma estrutura Max-Heap para organizar pedidos de acordo com seus níveis de prioridade, permitindo gerenciar a ordem de atendimento.
+
+**Implementações:**
+- Max-Heap utilizando vetor.
+- Inserção de pedidos na estrutura.
+- Extração do elemento de maior prioridade.
+- Consulta ao elemento de maior prioridade.
+- Alteração da prioridade de um pedido.
+- Construção do heap a partir de um vetor.
+- Implementação do algoritmo Heapsort.
+- Geração de relatório de pedidos em ordem de atendimento.
+
+### RF6 — Problema da mochila 0/1
+
+Implementação de diferentes estratégias para selecionar pedidos considerando o peso, o valor e a capacidade máxima de carga da embarcação, buscando maximizar o valor total transportado.
+
+**Implementações:**
+- Solução por recursão ingênua.
+- Solução por programação dinâmica.
+- Consideração do peso e do valor individual dos pedidos.
+- Respeito à capacidade máxima de carga da embarcação.
+- Reconstrução dos itens selecionados na solução.
+- Apresentação do valor máximo obtido.
+- Construção de um contraexemplo para demonstrar que a estratégia gulosa baseada na maior razão valor/peso não garante a solução ótima.
+
+### RF7 — MergeSort e busca binária
+
+Implementação de um algoritmo genérico de ordenação e de busca binária para localizar pedidos registrados em uma determinada data.
+
+**Implementações:**
+- MergeSort genérico utilizando templates.
+- Utilização de comparadores para permitir diferentes critérios de ordenação.
+- Garantia de estabilidade na ordenação.
+- Implementação da busca binária por data.
+- Localização de todos os pedidos registrados em uma mesma data.
+- Disponibilização do MergeSort para reutilização em outros módulos do projeto, incluindo o RF4.
+
+## 💻 Tecnologias e ferramentas
+
+Linguagem de programação:
+
+Compilador:
+
+Estruturas de dados:
+
+Algoritmos:
+
+Ferramentas de desenvolvimento:
+
+Sistema operacional utilizado:
 
 ## 📁 Estrutura do Projeto
 
