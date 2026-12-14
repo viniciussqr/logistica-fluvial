@@ -5,7 +5,7 @@ Sistema de linha de comando desenvolvido para planejar e gerenciar a logística 
 Projeto final da disciplina **Estrutura de Dados Avançada**, do 3º período do curso de Bacharelado em Ciência da Computação.
 
 ---
-# 🧩 Funcionalidades
+## 🧩 Funcionalidades
 
 O sistema RioLog contempla sete requisitos funcionais (RF1 a RF7), que envolvem a representação e análise de redes fluviais, aplicação de algoritmos de grafos, gerenciamento de pedidos, otimização de cargas e busca de informações.
 
