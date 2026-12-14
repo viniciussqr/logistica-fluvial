@@ -95,9 +95,9 @@ EOF
 #   Otimo : pega B e C (peso 50)           = valor 220.
 cat > pedidos_mochila_guloso.txt << 'EOF'
 3
-1 ItemA 2026-01-10 10 60 3
-2 ItemB 2026-01-11 20 100 3
-3 ItemC 2026-01-12 30 120 3
+1 ItemA 2026-01-10 200 1200 3
+2 ItemB 2026-01-11 400 2000 3
+3 ItemC 2026-01-12 600 2400 3
 EOF
 
 # Lista de pedidos vazia (k = 0).

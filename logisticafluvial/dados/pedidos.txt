@@ -1,4 +1,21 @@
-3
+20
 101 MercadoCoari 2026-11-20 800 2400 4
 102 FarmaciaTefe 2026-11-18 150 900 5
 103 ConstrutoraParintins 2026-11-25 2000 4100 2
+104 SupermercadoManaus 2026-11-20 500 1800 3
+105 HospitalItacoatiara 2026-11-22 1200 3500 5
+106 LojaHumaita 2026-11-18 300 1100 4
+107 DistribuidoraManacapuru 2026-11-25 900 2800 3
+108 EscolaTabatinga 2026-11-21 450 1600 2
+109 RestauranteMaues 2026-11-20 250 950 5
+110 ConstrutoraManaus 2026-11-23 2500 5000 1
+111 FarmaciaCoari 2026-11-22 180 850 4
+112 MercadoTefe 2026-11-18 700 2100 3
+113 HospitalParintins 2026-11-25 1500 4200 5
+114 LojaItacoatiara 2026-11-24 350 1300 2
+115 DistribuidoraManaus 2026-11-20 1100 3200 4
+116 SupermercadoTefe 2026-11-21 600 1900 3
+117 RestauranteCoari 2026-11-23 280 1000 5
+118 EscolaManacapuru 2026-11-22 400 1450 2
+119 ConstrutoraHumaita 2026-11-24 1800 3900 1
+120 MercadoParintins 2026-11-25 950 2600 4
