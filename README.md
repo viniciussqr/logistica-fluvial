@@ -259,7 +259,7 @@ O script apresenta no terminal o resultado de cada teste, identificando os casos
 
 ---
 ## 🧑‍💻 Equipe do projeto
-* Amarildo Chagas Junior
-* Julia Collier
-* Marcus Vinicius Siqueira
-* Victoria Yasmim Miranda Maciel
+* Amarildo da Silva Chagas Junior (https://github.com/amarildoschagasjr)
+* Julia Collier dos Santos (https://github.com/julia-collier)
+* Marcus Vinicius Bastos de Siqueira (https://github.com/viniciussqr)
+* Victoria Yasmim Miranda Maciel (https://github.com/ViMirand)
