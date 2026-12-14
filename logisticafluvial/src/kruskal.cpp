@@ -1,5 +1,5 @@
 #include "kruskal.h"
-#include "merge.h"
+#include "mergesort.h"
 
 //determina qual atributo da aresta vai ser considerado como peso
 static int obterPeso(const Aresta& a, CriterioMST criterio) {

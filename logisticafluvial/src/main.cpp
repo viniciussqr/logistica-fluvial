@@ -6,16 +6,14 @@
 #include <iostream>
 #include <string>
 #include <vector>
-<<<<<<< Updated upstream
 #include "LeituraArquivos.h"  
 #include "mochila.h"
 #include "BuscaPedidos.h"
-
-=======
-#include "LeituraArquivos.h"
+#include "heap.h"
+#include "kruskal.h"
 #include "MenuPedidos.h"   // RF5: submenu da fila por urgencia (heap da B)
 #include "Benchmark.h"     // RF8: experimentos E1 a E4
->>>>>>> Stashed changes
+
 
 namespace {  // funcoes visiveis somente neste arquivo
 
@@ -135,7 +133,110 @@ void EscolhasMochila(int escolha, int capacidade, std::vector<Pedido>& pedidos){
         }
     }
 }
+void executarOpcaoKruskal(const DadosRede& rede) {
+    std::cout << "\nCriterio de otimizacao:\n"
+              << "1 - Menor Custo\n"
+              << "2 - Menor Distancia (km)\n"
+              << "3 - Menor Tempo (horas)\n"
+              << "Escolha: ";
+    std::string linha;
+    if (!std::getline(std::cin, linha)) return; //verifica se a leitura falhou ou a entrada foi cancelada, getline permite ler a linha inteira
 
+    CriterioMST criterio = CriterioMST::CUSTO;
+    if (linha == "2") criterio = CriterioMST::DISTANCIA;
+    else if (linha == "3") criterio = CriterioMST::TEMPO;
+    else if (linha != "1") {
+        std::cout << "Opcao invalida, usando Custo como padrao.\n";
+    }
+
+    ResultadoKruskal res = executarKruskal( //res recebe a execução do kruskal
+        static_cast<int>(rede.portos.size()), //obtem a qtd de portos existentes
+        rede.arestas, //envia a lista de conexões entre os portos
+        criterio //envia o criterio escolhido
+    );
+
+    std::cout << "\n=== Resultado Kruskal (RF4) ===\n"
+              << "Rede conexa: " << (res.conexa ? "Sim" : "Nao") << "\n"
+              << "Componentes conexas: " << res.numComponentes << "\n"
+              << "Conexoes selecionadas: " << res.arestasSelecionadas.size() << "\n"
+              << "Custo total: " << res.custoTotal << "\n"
+              << "Distancia total: " << res.kmTotal << " km\n"
+              << "Tempo total: " << res.horasTotal << " h\n";
+
+    for (const Aresta& a : res.arestasSelecionadas) {
+        std::cout << "  Porto " << a.origem << " <-> Porto " << a.destino
+                  << " | Custo: " << a.custo
+                  << " | Km: " << a.km
+                  << " | Horas: " << a.horas << "\n";
+    }
+}
+
+void executarOpcaoHeap(const std::vector<Pedido>& pedidos) { //recebe um vetor de pedidor por referencia, cada elemento representa um pedido
+    MaxHeapPedidos heap;
+    heap.construirMaxHeap(pedidos); //transforma os pedidos em uma estrutura max heap
+
+    int sub = -1; //armazena a opção escolhida no menu
+    while (sub != 0) {
+        std::cout << "\n=== Fila de Urgencia - Max-Heap (RF5) ===\n"
+                  << "1 - Consultar pedido mais urgente (O(1))\n"
+                  << "2 - Extrair/atender pedido mais urgente (O(log n))\n"
+                  << "3 - Alterar urgencia de um pedido (O(log n))\n"
+                  << "4 - Exibir relatorio ordenado por urgencia (Heapsort)\n"
+                  << "0 - Voltar\n> ";
+        std::string linha;
+        if (!std::getline(std::cin, linha)) break; //se a leitura falhar, break
+        try { sub = std::stoi(linha); } //converte string para int
+        catch (...) { 
+            std::cout << "Entrada invalida!\n"; 
+            continue; 
+        }
+
+        if (sub == 1) {
+            if (heap.vazio()) { 
+                std::cout << "Heap vazio\n"; 
+                continue; 
+            }
+            ExibirPedido(heap.consultarMax());
+        } else if (sub == 2) {
+            if (heap.vazio()) { 
+                std::cout << "Heap vazio\n"; 
+                continue; 
+            }
+            std::cout << "Pedido atendido:\n";
+            ExibirPedido(heap.extrairMax()); //remove o pedido mais urgente (reorganiza a estrutura)
+        } else if (sub == 3) {
+            if (heap.vazio()) { 
+                std::cout << "Heap vazio\n"; 
+                continue; 
+            }
+            std::cout << "ID do pedido: ";
+            std::string sId;
+            if (!std::getline(std::cin, sId)) break;
+            std::cout << "Nova urgencia: ";
+            std::string sUrg;
+            if (!std::getline(std::cin, sUrg)) break;
+            try {
+                int id = std::stoi(sId); //conversão de string para int
+                int novaUrg = std::stoi(sUrg);
+                if (heap.alterarPrioridade(id, novaUrg)) {
+                    std::cout << "Prioridade atualizada com sucesso\n";
+                } else {
+                    std::cout << "Pedido nao encontrado no heap\n";
+                }
+            } catch (...) {
+                std::cout << "Valores invalidos\n";
+            }
+        } else if (sub == 4) {
+            std::vector<Pedido> ordenados = MaxHeapPedidos::gerarRelatorioOrd(pedidos);
+            std::cout << "Total de pedidos ordenados: " << ordenados.size() << "\n";
+            for (const Pedido& p : ordenados) {
+                ExibirPedido(p);
+            }
+        } else if (sub != 0) {
+            std::cout << "Opcao invalida!\n";
+        }
+    }
+}
 } // namespace
 
 int main() {
@@ -188,7 +289,7 @@ int main() {
                 break;
             case 4:
                 if (!exigirRede(redeCarregada)) break;
-                naoImplementado("RF4");   // TODO: Kruskal do B
+                executarOpcaoKruskal(rede);   // TODO: Kruskal do B
                 break;
             case 5:
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
@@ -235,14 +336,14 @@ int main() {
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
                 BuscarPedidosPorData(pedidos);
                 break;
-<<<<<<< Updated upstream
             }
-            case 8: naoImplementado("RF8"); break;   // TODO: Benchmark (meu)
-=======
-            case 8: menuBenchmark(); break;   // RF8 (E1 e E2 prontos; E3 e E4 aguardam o C)
->>>>>>> Stashed changes
-            case 0: break;
-            default: std::cout << "Opcao inexistente\n";
+            case 8: 
+                menuBenchmark(); 
+                break;   // TODO: Benchmark (meu)
+            case 0: 
+                break;
+            default: 
+                std::cout << "Opcao inexistente\n";
         }
     }
     return 0;
