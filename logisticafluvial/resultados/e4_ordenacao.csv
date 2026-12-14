@@ -1,0 +1,13 @@
+experimento,caso,variante,n,media_ms,desvio_ms,f_n,razao_ns
+E4,aleatorio,mergesort_O(nlgn),1000,0.334759,0.00711941,9965.78,33.5908
+E4,aleatorio,insertion_O(n2),1000,3.40329,0.007769,1e+06,3.40329
+E4,aleatorio,mergesort_O(nlgn),2000,0.737825,0.00522447,21931.6,33.6422
+E4,aleatorio,insertion_O(n2),2000,13.2417,0.0142733,4e+06,3.31044
+E4,aleatorio,mergesort_O(nlgn),4000,1.59481,0.011607,47863.1,33.3201
+E4,aleatorio,insertion_O(n2),4000,53.4007,0.106455,1.6e+07,3.33754
+E4,aleatorio,mergesort_O(nlgn),8000,3.45469,0.020928,103726,33.3058
+E4,aleatorio,insertion_O(n2),8000,209.975,0.36329,6.4e+07,3.28086
+E4,aleatorio,mergesort_O(nlgn),16000,7.34627,0.0425496,223453,32.8762
+E4,aleatorio,insertion_O(n2),16000,862.823,3.39302,2.56e+08,3.3704
+E4,aleatorio,mergesort_O(nlgn),32000,15.6353,0.332946,478905,32.6481
+E4,aleatorio,insertion_O(n2),32000,3416.44,60.8205,1.024e+09,3.33637

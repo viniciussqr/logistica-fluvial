@@ -18,6 +18,8 @@
 #include "Tipos.h"
 #include "heap.h"
 #include "union_find.h"
+#include "mergesort.h"
+#include "mochila.h"
 
 namespace {
 
@@ -100,6 +102,7 @@ void registrar(std::ofstream& out, const std::string& exp, const std::string& ca
 double fLinear(long long n)  { return static_cast<double>(n); }
 double fNLogN(long long n)   { return static_cast<double>(n) * std::log2(static_cast<double>(n)); }
 double fQuadr(long long n)   { return static_cast<double>(n) * static_cast<double>(n); }
+double fExpon(long long n)   { return std::pow(2.0, static_cast<double>(n)); }
 
 // ---------------------------------------------------------------- E1 ----
 
@@ -172,6 +175,52 @@ void e1PorCaso(std::ofstream& out, const std::string& caso, Gerar gerar) {
         registrar(out, "E1", caso, "insercoes_O(nlgn)", n, b, fNLogN(n));
     }
 }
+
+// Gera n pedidos sinteticos com pesos em [1, 50] e valores em [10, 509] para E3.
+// Complexidade: O(n).
+std::vector<Pedido> pedidosMochila(int n, unsigned semente) {
+    std::mt19937 rng(semente);
+    std::vector<Pedido> v;
+    v.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        int peso = static_cast<int>(rng() % 50) + 1;
+        int valor = static_cast<int>(rng() % 500) + 10;
+        v.push_back(pedido(i + 1, 3, i));
+        v.back().pesoKg = peso;
+        v.back().valorFrete = valor;
+    }
+    return v;
+}
+
+// Ordenacao por insercao (Insertion Sort) escrita pela equipe para o E4.
+// Complexidade: O(n^2) no pior/caso medio, O(n) no melhor caso; espaco O(1).
+// Invariante do laco externo: ao iniciar a iteracao i, o subvetor v[0..i-1]
+// contem os mesmos elementos originais de 0..i-1, ja ordenados segundo 'comp'.
+template <typename T, typename Compare>
+void insertionSort(std::vector<T>& v, Compare comp) {
+    int n = static_cast<int>(v.size());
+    for (int i = 1; i < n; ++i) {
+        T chave = v[i];
+        int j = i - 1;
+        while (j >= 0 && comp(chave, v[j])) {
+            v[j + 1] = v[j];
+            --j;
+        }
+        v[j + 1] = chave;
+    }
+}
+
+// Gera n pedidos com datas sorteadas para o experimento E4.
+// Complexidade: O(n).
+std::vector<Pedido> pedidosOrdenacao(int n, unsigned semente) {
+    std::mt19937 rng(semente);
+    std::vector<Pedido> v;
+    v.reserve(n);
+    for (int i = 0; i < n; ++i)
+        v.push_back(pedido(i + 1, 3, static_cast<int>(rng() % (n * 2 + 1))));
+    return v;
+}
+
 
 // ---------------------------------------------------------------- E2 ----
 
@@ -253,6 +302,82 @@ bool benchmarkE2(const std::string& caminhoCsv) {
     return true;
 }
 
+// E3: Mochila recursiva ingenua O(2^n) x Programacao Dinamica O(n * W).
+// Usa 6 tamanhos (16, 18, 20, 22, 24, 26) e capacidade fixa W = 200, para que
+// a versao exponencial execute em poucos segundos sem travar.
+bool benchmarkE3(const std::string& caminhoCsv) {
+    std::ofstream out;
+    if (!abrirCsv(caminhoCsv, out)) return false;
+    constexpr int W = 200;
+    const int tamanhos[] = {16, 18, 20, 22, 24, 26};
+    std::cout << "E3: Mochila recursiva O(2^n) x PD O(n*W) (W=" << W << ", 6 tamanhos x "
+              << REPETICOES << " execucoes)\n";
+
+    // Invariante: ao iniciar cada iteracao, os tamanhos anteriores ja tiveram
+    // media, desvio e razao tempo/f(n) registrados no CSV para ambas as versoes.
+    for (int n : tamanhos) {
+        Estatistica rec = medir(
+            [&] { return pedidosMochila(n, 42); },
+            [&](const std::vector<Pedido>& lista) {
+                return static_cast<long long>(MochilaRecursiva(lista, W, n).valorTotal);
+            });
+        registrar(out, "E3", "W=200", "recursiva_O(2^n)", n, rec, fExpon(n));
+
+        Estatistica pd = medir(
+            [&] { return pedidosMochila(n, 42); },
+            [&](const std::vector<Pedido>& lista) {
+                return static_cast<long long>(MochilaProgramacaoDinamica(lista, W).valorTotal);
+            });
+        registrar(out, "E3", "W=200", "pd_O(nW)", n, pd, static_cast<double>(n) * W);
+    }
+
+    out.flush();
+    if (!out) { std::cerr << "Erro ao gravar '" << caminhoCsv << "'\n"; return false; }
+    std::cout << "Gravado em " << caminhoCsv << "\n";
+    return true;
+}
+
+// E4: Mergesort O(n lg n) (Integrante C) x Ordenacao por Insercao O(n^2) (equipe).
+// Usa 6 tamanhos dobrando: 1.000, 2.000, 4.000, 8.000, 16.000, 32.000.
+bool benchmarkE4(const std::string& caminhoCsv) {
+    std::ofstream out;
+    if (!abrirCsv(caminhoCsv, out)) return false;
+    constexpr int TAMANHOS_E4 = 6;
+    std::cout << "E4: Mergesort O(n lg n) x InsertionSort O(n^2) (" << TAMANHOS_E4
+              << " tamanhos x " << REPETICOES << " execucoes)\n";
+
+    auto compData = [](const Pedido& a, const Pedido& b) {
+        return a.data < b.data;
+    };
+
+    // Invariante: ao iniciar a iteracao i, os tamanhos 1000 * 2^0 .. 1000 * 2^(i-1)
+    // ja foram medidos (5 repeticoes cada) e gravados no CSV.
+    for (int i = 0; i < TAMANHOS_E4; ++i) {
+        int n = 1000 << i;
+
+        Estatistica ms = medir(
+            [&] { return pedidosOrdenacao(n, 42); },
+            [&](std::vector<Pedido>& lista) {
+                MergeSort(lista, compData);
+                return static_cast<long long>(lista[0].id);
+            });
+        registrar(out, "E4", "aleatorio", "mergesort_O(nlgn)", n, ms, fNLogN(n));
+
+        Estatistica ins = medir(
+            [&] { return pedidosOrdenacao(n, 42); },
+            [&](std::vector<Pedido>& lista) {
+                insertionSort(lista, compData);
+                return static_cast<long long>(lista[0].id);
+            });
+        registrar(out, "E4", "aleatorio", "insertion_O(n2)", n, ins, fQuadr(n));
+    }
+
+    out.flush();
+    if (!out) { std::cerr << "Erro ao gravar '" << caminhoCsv << "'\n"; return false; }
+    std::cout << "Gravado em " << caminhoCsv << "\n";
+    return true;
+}
+
 void menuBenchmark() {
     std::string linha;
     int opcao = -1;
@@ -261,8 +386,8 @@ void menuBenchmark() {
                   << "1) E1: Constroi-Max-Heap x insercoes\n"
                   << "2) E2: Union-Find (3 variantes)\n"
                   << "3) E3: Mochila recursiva x PD\n"
-                  << "4) E4: Mergesort x insercao\n"
-                  << "5) Rodar E1 e E2\n"
+                  << "4) E4: Mergesort x ordenacao por insercao\n"
+                  << "5) Rodar TODOS os experimentos (E1 a E4)\n"
                   << "0) Voltar\n> ";
         if (!std::getline(std::cin, linha)) return;
         try { opcao = std::stoi(linha); }
@@ -271,11 +396,13 @@ void menuBenchmark() {
         switch (opcao) {
             case 1: benchmarkE1("resultados/e1_heap.csv"); break;
             case 2: benchmarkE2("resultados/e2_unionfind.csv"); break;
-            case 3: std::cout << "[E3] ainda nao implementado (depende da mochila do C)\n"; break;
-            case 4: std::cout << "[E4] ainda nao implementado (depende do Mergesort do C e da ordenacao por insercao)\n"; break;
+            case 3: benchmarkE3("resultados/e3_mochila.csv"); break;
+            case 4: benchmarkE4("resultados/e4_ordenacao.csv"); break;
             case 5:
                 benchmarkE1("resultados/e1_heap.csv");
                 benchmarkE2("resultados/e2_unionfind.csv");
+                benchmarkE3("resultados/e3_mochila.csv");
+                benchmarkE4("resultados/e4_ordenacao.csv");
                 break;
             case 0: break;
             default: std::cout << "Opcao inexistente\n";

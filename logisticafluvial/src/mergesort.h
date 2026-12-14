@@ -55,7 +55,7 @@ void Intercalar(
         j++;
     }
     // Devolve os elementos ordenados ao vetor original
-    for (int k = 0; k < auxiliar.size(); k++) {
+    for (size_t k = 0; k < auxiliar.size(); k++) {
         elementos[inicio + k] = auxiliar[k];
     }
 }

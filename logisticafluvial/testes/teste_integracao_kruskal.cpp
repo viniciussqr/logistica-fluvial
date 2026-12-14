@@ -10,7 +10,7 @@ int main() {
     string erro;
 
     //testa leitura e kruskal com arquivo real, criterio padrao: CUSTO
-    assert(lerRede("logisticafluvial/dados/rede.txt", rede, erro));
+    assert(lerRede("dados/rede.txt", rede, erro));
     assert(!rede.portos.empty()); //verifica se a lista de portos não ta vazia
     assert(!rede.arestas.empty()); // -- conexões
 
@@ -65,7 +65,7 @@ int main() {
 
     //testa grafo desconexo - como o grafo é desconexo, o resultado deve ser uma floresta e não uma arvore só
     DadosRede redeDesconexa; //armazena uma rede diferente (se tiver) onde nem todos os portos conseguem se conectar
-    if (lerRede("logisticafluvial/dados/testes/rede_desconexa.txt", redeDesconexa, erro)) { //se tiver e for lido 
+    if (lerRede("dados/testes/rede_desconexa.txt", redeDesconexa, erro)) { //se tiver e for lido
         ResultadoKruskal resDesc = executarKruskal(
             static_cast<int>(redeDesconexa.portos.size()),
             redeDesconexa.arestas,

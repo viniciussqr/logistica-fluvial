@@ -13,6 +13,8 @@
 // Retorna false se nao conseguir gravar o arquivo.
 bool benchmarkE1(const std::string& caminhoCsv);
 bool benchmarkE2(const std::string& caminhoCsv);
+bool benchmarkE3(const std::string& caminhoCsv);
+bool benchmarkE4(const std::string& caminhoCsv);
 
 // Submenu da opcao 8 do menu principal.
 void menuBenchmark();

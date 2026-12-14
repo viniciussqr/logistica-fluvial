@@ -142,7 +142,7 @@ ResultadoMochila MochilaGulosa(const vector<Pedido>& pedidos, int capacidade) {
 
     // Ordena pela maior relação valor/peso - Alterar para fazer aq ordenação sem o sort.
     // Ordenação manual por inserção (Insertion Sort)
-for (int i = 1; i < pedidosOrdenados.size(); i++) {
+for (size_t i = 1; i < pedidosOrdenados.size(); i++) {
 
     Pedido atual = pedidosOrdenados[i];
     int j = i - 1;

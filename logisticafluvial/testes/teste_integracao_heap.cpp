@@ -9,7 +9,7 @@ int main() {
     vector<Pedido> pedidos;
     string erro;
     //testa leitura e heap com arquivo real 
-    assert(lerPedidos("logisticafluvial/dados/pedidos.txt", pedidos, erro));
+    assert(lerPedidos("dados/pedidos.txt", pedidos, erro));
     assert(!pedidos.empty()); //verifica se o vetor de pedidos não está vazio
     MaxHeapPedidos heap;
     heap.construirMaxHeap(pedidos);
@@ -25,7 +25,7 @@ int main() {
 
     //testa desempate com dados/testes/pedidos_empate.txt
     vector<Pedido> empates; //vetor para armazenar os pedidos do arquivo teste
-    if (lerPedidos("logisticafluvial/dados/testes/pedidos_empate.txt", empates, erro)) {
+    if (lerPedidos("dados/testes/pedidos_empate.txt", empates, erro)) {
         MaxHeapPedidos heapEmpate; //cria um novo max heap para testar os pedidos com prioridades empatadas
         heapEmpate.construirMaxHeap(empates);
         Pedido primeiro = heapEmpate.consultarMax();
@@ -36,7 +36,7 @@ int main() {
 
     //testa arquivo vazio (dados/testes/pedidos_vazio.txt)
     vector<Pedido> vazios;
-    if (lerPedidos("logisticafluvial/dados/testes/pedidos_vazio.txt", vazios, erro)) {
+    if (lerPedidos("dados/testes/pedidos_vazio.txt", vazios, erro)) {
         MaxHeapPedidos heapVazio;
         heapVazio.construirMaxHeap(vazios);
         assert(heapVazio.vazio());

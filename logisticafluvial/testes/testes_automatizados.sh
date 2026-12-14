@@ -1,22 +1,22 @@
 #!/bin/bash
-# Testa a leitura de arquivos nos dois sentidos:
+# Testa a leitura de arquivos e os requisitos funcionais via linha de comando:
 #  - validos devem imprimir "OK: <n> portos, <m> rotas" com os numeros esperados
 #  - invalidos devem imprimir "Erro:"
+#  - RF2 (BFS), RF3 (DFS), RF6 (Mochila) e RF7 (Busca por data)
 # Pode ser rodado de qualquer pasta.
 cd "$(dirname "$0")/.." || exit 1
 
 falhas=0
 
-# Relatorio dos resultados da RF6
-RELATORIO_RF6="resultados_rf6.csv"
-echo "Cenario;Algoritmo;Capacidade (kg);Esperado (R$);Obtido (R$);Status" > "$RELATORIO_RF6"
-
 # Roda a opcao 1 do menu com o arquivo $1 e devolve a saida.
 rodar() { printf '1\n%s\n0\n' "$1" | ./app; }
+
 # Executa a opcao 6 (mochila)
 rodar_rf6() {
     printf '6\n%s\n%s\n%s\n0\n' "$1" "$2" "$3" | ./app
 }
+
+# Executa a opcao 7 (busca por data)
 rodar_rf7() {
     printf '7\n%s\n%s\n0\n' "$1" "$2" | ./app
 }
@@ -28,25 +28,13 @@ testa_rf6() {
     esperado="$4"
     nome="$5"
 
-    # Executa o teste e captura a saida
     saida=$(rodar_rf6 "$arquivo" "$capacidade" "$algoritmo")
-
-    # Extrai o valor total retornado pelo programa
     obtido=$(echo "$saida" | sed -n 's/.*Valor total: R$ *//p' | tail -n 1 | tr -d '\r')
 
-    # Identifica o algoritmo
-    case "$algoritmo" in
-        2) nome_algoritmo="Guloso" ;;
-        3) nome_algoritmo="Recursivo" ;;
-        4) nome_algoritmo="Dinamico" ;;
-        *) nome_algoritmo="Desconhecido" ;;
-    esac
-
-    # Compara o resultado esperado com o obtido
     if [ "$obtido" = "$esperado" ]; then
         echo "OK    RF6 - $nome"
     else
-        echo "FALHA RF6 - $nome (esperado: $esperado, obtido: ${obtido:-não encontrado})"
+        echo "FALHA RF6 - $nome (esperado: $esperado, obtido: ${obtido:-nao encontrado})"
         falhas=$((falhas + 1))
     fi
 }
@@ -96,7 +84,7 @@ testa_invalido() {
     fi
 }
 
-echo "--- validos ---"
+echo "--- Validos (RF1) ---"
 testa_valido dados/rede.txt                        "6 portos, 7 rotas"
 testa_valido dados/testes/rede_desconexa.txt       "6 portos, 4 rotas"
 testa_valido dados/testes/rede_porto_isolado.txt   "5 portos, 4 rotas"
@@ -104,6 +92,21 @@ testa_valido dados/testes/rede_ciclo.txt           "4 portos, 4 rotas"
 testa_valido dados/testes/rede_sem_ciclo.txt       "4 portos, 4 rotas"
 testa_valido dados/testes/rede_vazia.txt           "0 portos, 0 rotas"
 testa_valido dados/testes/rede_um_porto.txt        "1 portos, 0 rotas"
+
+echo "--- RF2 e RF3: BFS e DFS via menu ---"
+if printf '1\ndados/rede.txt\n2\n1\n6\n0\n' | ./app | grep -Eq "Menor|trecho|Caminho"; then
+    echo "OK    RF2 - BFS menor caminho via menu"
+else
+    echo "FALHA RF2 - BFS menor caminho via menu"
+    falhas=$((falhas + 1))
+fi
+
+if printf '1\ndados/rede.txt\n3\n1\n0\n' | ./app | grep -Eq "DFS|Visita|Recursiva"; then
+    echo "OK    RF3 - DFS via menu"
+else
+    echo "FALHA RF3 - DFS via menu"
+    falhas=$((falhas + 1))
+fi
 
 echo "--- RF6: mochila ---"
 
@@ -127,12 +130,12 @@ testa_rf6 dados/testes/rf6/capacidade_exata.txt 10 2 110 "capacidade exata - gul
 testa_rf6 dados/testes/rf6/capacidade_exata.txt 10 3 110 "capacidade exata - recursivo"
 testa_rf6 dados/testes/rf6/capacidade_exata.txt 10 4 110 "capacidade exata - dinamico"
 
-# Melhor combinação de pedidos
+# Melhor combinacao de pedidos
 testa_rf6 dados/testes/rf6/melhor_combinacao.txt 10 2 30 "melhor combinacao - guloso"
 testa_rf6 dados/testes/rf6/melhor_combinacao.txt 10 3 48 "melhor combinacao - recursivo"
 testa_rf6 dados/testes/rf6/melhor_combinacao.txt 10 4 48 "melhor combinacao - dinamico"
 
-# Empate na razão valor/peso
+# Empate na razao valor/peso
 testa_rf6 dados/testes/rf6/empate_razao.txt 5 2 50 "empate de razao - guloso"
 testa_rf6 dados/testes/rf6/empate_razao.txt 5 3 50 "empate de razao - recursivo"
 testa_rf6 dados/testes/rf6/empate_razao.txt 5 4 50 "empate de razao - dinamico"
@@ -160,7 +163,7 @@ testa_rf7 dados/testes/rf7/todos_mesma_data.txt 2026-11-20 4 "todos na mesma dat
 testa_rf7 dados/testes/rf7/pedido_unico.txt 2026-11-20 1 "pedido unico"
 testa_rf7 dados/testes/rf7/pedidos_vazio.txt 2026-11-20 0 "arquivo vazio"
 
-echo "--- invalidos ---"
+echo "--- Invalidos ---"
 I=dados/testes/invalidos
 testa_invalido $I/rede_cabecalho_ruim.txt      "cabecalho"
 testa_invalido $I/rede_campo_texto.txt         "rota deve ter"
