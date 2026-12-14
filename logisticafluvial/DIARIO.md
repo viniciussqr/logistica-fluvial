@@ -2,7 +2,11 @@
 
 ## Integrante A
 ## Integrante B
-## Integrante C
+## VICTORIA YASMIM MIRANDA MACIEL
+## 13.DEZ.2026(11:00 - 17:00)
+    Criação da Mochila.h
+    Criação e desenvolvimento da Mochila.cpp
+
 ## AMARILDO DA SILVA CHAGAS JUNIOR
 ### 12.DEZ.2026 (07:00 - 11:00):
     Criação da Estrutura de pastas

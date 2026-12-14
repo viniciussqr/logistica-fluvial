@@ -6,7 +6,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "LeituraArquivos.h"
+#include "LeituraArquivos.h"  
+#include "mochila.h"  
+
 
 namespace {  // funcoes visiveis somente neste arquivo
 
@@ -66,6 +68,48 @@ bool exigirPedidos(bool& carregados, std::vector<Pedido>& pedidos) {
     return carregados;
 }
 
+void exibirResultado(const ResultadoMochila& resultado) {
+    cout << "\nResultado da Mochila\n";
+    cout << "Valor total: R$ " << resultado.valorTotal << "\n";
+    cout << "Pedidos selecionados:\n";
+
+    for (const Pedido& pedido : resultado.pedidosSelecionados) {
+        ExibirPedido(pedido);
+    }
+}
+
+void EscolhasMochila(int escolha, int capacidade, std::vector<Pedido>& pedidos){
+    switch(escolha){
+        case 1:{
+            CadastrarPedido(pedidos);
+            break;
+        }
+        case 2:{
+            ResultadoMochila resultado = MochilaGulosa(pedidos, capacidade);
+            exibirResultado(resultado);
+            break;
+        }
+        case 3:{
+            ResultadoMochila resultado = MochilaRecursiva(pedidos, capacidade, static_cast<int>(pedidos.size()));  
+            exibirResultado(resultado); 
+            break;
+        }
+        case 4:{
+            ResultadoMochila resultado = MochilaProgramacaoDinamica(pedidos, capacidade);
+            exibirResultado(resultado);
+            break;
+        }
+        case 5:{
+            ListarPedidos(pedidos);
+            break;
+        }
+        default: {
+            std::cout << "Escolha invalida!\n";
+            break;
+        }
+    }
+}
+
 } // namespace
 
 int main() {
@@ -123,16 +167,35 @@ int main() {
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
                 naoImplementado("RF5");   // TODO: Heap do B
                 break;
-            case 6:
+            case 6:{
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
-                naoImplementado("RF6");   // TODO: Mochila do C
+                int capacidade = 1000; //Alterar essa capacidade para ser atualizada durante o uso do programa!!!
+                std::cout<<"Há 5 formas de visualizar a escolha de pedidos e fazer o uso da mochila."<<endl;
+                std::cout<<"1- Adicionar pedido."<<endl;
+                std::cout<<"2- Mochila Gulosa (Escolha da melhor configuração de pedidos de forma gulosa)"<<endl;
+                std::cout<<"3- Mochila Recursiva (Escolha da melhor configuração de forma ingênua.)"<<endl;
+                std::cout<<"4- Mochila Dinâmica (Procura da melhor configuração da mochila com programação dinâmica.)"<<endl;
+                std::cout<<"5- Listar TODOS OS PEDIDOS, não somente os que cabem na mochila."<<endl;
+                std::cout<<"Escolha uma delas: ";
+                std::string linhaEscolha;
+                if (!std::getline(std::cin, linhaEscolha)) break;
+                int escolha;
+                try {
+                    escolha = std::stoi(linhaEscolha);
+                }
+                catch (...) {
+                    std::cout << "Entrada invalida!\n";
+                    break;
+                }
+                EscolhasMochila(escolha, capacidade, pedidos);
                 break;
+            }
             case 7:
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
                 naoImplementado("RF7");   // TODO: Mergesort + busca binaria do C
                 break;
             case 8: naoImplementado("RF8"); break;   // TODO: Benchmark (meu)
-            case 0: break;                           // sai do laco
+            case 0: break;
             default: std::cout << "Opcao inexistente\n";
         }
     }
