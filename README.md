@@ -233,6 +233,82 @@ logisticafluvial/
 
 ---
 
+## 🚀 Como executar o projeto
+
+### 1. Pré-requisitos
+
+Antes de executar o RioLog, é necessário ter instalado:
+
+- **Git:** para clonar o repositório.
+- **G++:** compilador de C++.
+- **GNU Make:** para utilizar as instruções de compilação do Makefile, caso disponível.
+
+Para os experimentos e a geração de gráficos, também é necessário:
+
+- **Python 3:** interpretador utilizado pelo script de geração de gráficos.
+- **Bibliotecas Python utilizadas pelo projeto:** necessárias para executar os scripts de análise.
+
+### 2. Clonar o repositório
+
+Abra o terminal e execute:
+
+```bash
+git clone https://github.com/viniciussqr/logistica-fluvial.git
+```
+
+Entre no diretório do projeto:
+
+```bash
+cd logistica-fluvial/logisticafluvial
+```
+
+### 3. Compilar o projeto
+
+Na raiz do diretório `logisticafluvial`, execute:
+
+```bash
+g++ src/main.cpp \
+src/LeituraArquivos.cpp \
+src/mochila.cpp \
+src/BuscaPedidos.cpp \
+src/kruskal.cpp \
+src/union_find.cpp \
+src/heap.cpp \
+src/MenuPedidos.cpp \
+src/Benchmark.cpp \
+-o app
+```
+
+Esse comando compila os módulos da aplicação principal e gera o executável `app`.
+
+**Observação:** o arquivo `src/gerador.cpp` possui uma função `main()` própria e deve ser compilado separadamente, quando necessário.
+
+### 4. Executar o sistema
+
+Após a compilação, execute:
+
+```bash
+./app
+```
+
+O sistema apresentará o menu principal no terminal, permitindo acessar as funcionalidades implementadas.
+
+### 5. Executar os testes automatizados
+
+Para preparar os arquivos de entrada utilizados nos testes:
+
+```bash
+bash criar_testes.sh
+```
+
+Em seguida, execute:
+
+```bash
+bash testes/testes_automatizados.sh
+```
+
+Os resultados serão apresentados diretamente no terminal, indicando os testes aprovados e as possíveis falhas.
+
 ## 🧪 Testes automatizados
 
 O projeto possui testes destinados a verificar o funcionamento das estruturas de dados, dos algoritmos e das funcionalidades implementadas.
