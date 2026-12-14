@@ -199,16 +199,7 @@ cd logistica-fluvial/logisticafluvial
 Na raiz do diretório `logisticafluvial`, execute:
 
 ```bash
-g++ src/main.cpp \
-src/LeituraArquivos.cpp \
-src/mochila.cpp \
-src/BuscaPedidos.cpp \
-src/kruskal.cpp \
-src/union_find.cpp \
-src/heap.cpp \
-src/MenuPedidos.cpp \
-src/Benchmark.cpp \
--o app
+make
 ```
 
 Esse comando compila os módulos da aplicação principal e gera o executável `app`.
