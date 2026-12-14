@@ -79,7 +79,7 @@ printf '1 0\n0 Manaus\n' > rede_um_porto.txt
 
 # Mesma data (3 pedidos em 2026-11-20) e mesma urgencia (3).
 # Testa: desempate do heap, busca binaria listando todas as ocorrencias.
-cat > pedidos_empate.txt << 'EOF'
+cat > rf6/pedidos_empate.txt << 'EOF'
 6
 1 ClienteA 2026-11-20 100 500 3
 2 ClienteB 2026-11-20 200 600 3
@@ -89,11 +89,17 @@ cat > pedidos_empate.txt << 'EOF'
 6 ClienteF 2026-11-25 500 100 1
 EOF
 
+
+# ---------- TESTES ESPECIFICOS RF6 ----------
+
+mkdir -p rf6
+
+
 # Contraexemplo do guloso valor/peso na mochila 0/1 (use capacidade 50).
 # Razoes valor/peso: A=6, B=5, C=4.
 #   Guloso: pega A (peso 10) e B (peso 20) = valor 160.
 #   Otimo : pega B e C (peso 50)           = valor 220.
-cat > pedidos_mochila_guloso.txt << 'EOF'
+cat > rf6/pedidos_mochila_guloso.txt << 'EOF'
 3
 1 ItemA 2026-01-10 200 1200 3
 2 ItemB 2026-01-11 400 2000 3
@@ -102,6 +108,77 @@ EOF
 
 # Lista de pedidos vazia (k = 0).
 echo "0" > pedidos_vazio.txt
+
+# Todos os pedidos cabem na capacidade de 100 kg.
+cat > rf6/todos_cabem.txt << 'EOF'
+3
+1 PedidoA 2026-11-20 10 60 3
+2 PedidoB 2026-11-21 20 100 3
+3 PedidoC 2026-11-22 30 120 3
+EOF
+
+# Nenhum pedido cabe na capacidade de 5 kg.
+cat > rf6/nenhum_cabe.txt << 'EOF'
+3
+1 PedidoA 2026-11-20 10 60 3
+2 PedidoB 2026-11-21 20 100 3
+3 PedidoC 2026-11-22 30 120 3
+EOF
+
+# A soma dos pesos corresponde exatamente à capacidade.
+cat > rf6/capacidade_exata.txt << 'EOF'
+2
+1 PedidoA 2026-11-20 4 40 3
+2 PedidoB 2026-11-21 6 70 3
+EOF
+
+# A melhor combinação é B + C, e não o pedido A.
+cat > rf6/melhor_combinacao.txt << 'EOF'
+3
+1 PedidoA 2026-11-20 6 30 3
+2 PedidoB 2026-11-21 5 24 3
+3 PedidoC 2026-11-22 5 24 3
+EOF
+
+# Empate na razão valor/peso.
+cat > rf6/empate_razao.txt << 'EOF'
+2
+1 PedidoA 2026-11-20 5 50 3
+2 PedidoB 2026-11-21 5 50 3
+EOF
+
+# ---------- TESTES ESPECIFICOS RF7 ----------
+mkdir -p rf7
+
+# Datas desordenadas e pedidos com datas repetidas
+cat > rf7/datas_desordenadas.txt << 'EOF'
+7
+1 ClienteA 2026-11-25 100 500 3
+2 ClienteB 2026-11-20 200 600 3
+3 ClienteC 2026-11-30 300 700 3
+4 ClienteD 2026-11-20 150 900 5
+5 ClienteE 2026-11-18 400 800 5
+6 ClienteF 2026-11-25 500 100 1
+7 ClienteG 2026-11-22 250 400 2
+EOF
+
+# Todos os pedidos possuem a mesma data
+cat > rf7/todos_mesma_data.txt << 'EOF'
+4
+1 ClienteA 2026-11-20 100 500 3
+2 ClienteB 2026-11-20 200 600 3
+3 ClienteC 2026-11-20 300 700 3
+4 ClienteD 2026-11-20 400 800 5
+EOF
+
+# Arquivo com apenas um pedido
+cat > rf7/pedido_unico.txt << 'EOF'
+1
+1 ClienteA 2026-11-20 100 500 3
+EOF
+
+# Arquivo sem pedidos
+echo "0" > rf7/pedidos_vazio.txt
 
 # ---------- ARQUIVOS INVALIDOS ----------
 # Cada um deve gerar uma mensagem de erro clara, sem travar o programa.

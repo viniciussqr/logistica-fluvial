@@ -16,11 +16,35 @@
     Criação e execução do teste_kruskal.cpp (grafos conexos, desconexos e casos-limite)
     
 ## VICTORIA YASMIM MIRANDA MACIEL
-### 13.DEZ.2026(11:00 - 20:30)
+### 13.DEZ.2026(11:00 - 02:00)
     Criação da Mochila.h
     Criação e desenvolvimento da Mochila.cpp
-### 13.DEZ.2026(20:30 - 22:30)
-    Criação e desenvolvimento da Ordenação e Busca de pedidos por data
+    Criação da Mergesort.h
+    Criação e desenvolvimento da Mergesort.cpp
+    Criação da BuscaBinaria.h
+    Criação e desenvolvimento da BuscaBinaria.cpp
+    + Integração com a main (RF6 e RF7)
+    Inicio do desenvolvimento dos testes automatizados
+
+### 14.DEZ.2026(08:50 - 10:10)
+    Desenvolvimento dos testes automatizados para Mochila e Busca Binária
+    Criação de casos de testes:
+     * RF6 - Mochila:
+        - pedidos_mochila_guloso.txt
+        - todos_cabem.txt
+        - nenhum_cabe.txt
+        - capacidade_exata.txt
+        - melhor_combinacao.txt
+        - empate_razao.txt
+
+    * RF7 - Busca Binária:
+        - datas_desordenadas.txt
+        - todos_mesma_data.txt
+        - pedido_unico.txt
+        - pedidos_vazio.txt
+
+    Execução e validação dos testes automatizados.
+    Todos os testes executados apresentaram resultados esperados.
 
 ## AMARILDO DA SILVA CHAGAS JUNIOR
 ### 12.DEZ.2026 (07:00 - 14:00):
@@ -29,8 +53,6 @@
     Criação do Makefile
     Criação do main.cpp
     Criação do gerador.cpp
-<<<<<<< Updated upstream
-=======
 
 ### 13.DEZ.2026 (20:00 - 06:30 (14.DEZ.2026))
     Após subirem o heap e union_find, foram feitas as seguintes atualizações:
@@ -43,4 +65,3 @@
         Atualização do main.cpp
         Atualização do Makefile
         Criação do gerador de gráficos em Python
->>>>>>> Stashed changes
