@@ -3,7 +3,7 @@
 ## Integrante A
 ## Integrante B
 ## VICTORIA YASMIM MIRANDA MACIEL
-## 13.DEZ.2026(11:00 - 17:00)
+## 13.DEZ.2026(11:00 - 20:30)
     Criação da Mochila.h
     Criação e desenvolvimento da Mochila.cpp
 
