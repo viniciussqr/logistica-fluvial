@@ -256,3 +256,10 @@ Para executar a suíte automatizada:
 bash testes/testes_automatizados.sh
 ```
 O script apresenta no terminal o resultado de cada teste, identificando os casos aprovados e as possíveis falhas.
+
+---
+## 🧑‍💻 Equipe do projeto
+* Amarildo Chagas Junior
+* Julia Collier
+* Marcus Vinicius Siqueira
+* Victoria Yasmim Miranda Maciel
