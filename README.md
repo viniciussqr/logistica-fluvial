@@ -1,27 +1,262 @@
-# RioLog System
-## Sistema de linha de comando que planeja a logística da RioLog, empresa fictícia de transporte fluvial no Amazonas.
-Projeto final da disciplina Estrutura de Dados Avançada - 3° Período de Ciência da Computação.
+# 🚢 RioLog System
+
+Sistema de linha de comando desenvolvido para planejar e gerenciar a logística de uma empresa fictícia de transporte fluvial no Amazonas.
+
+Projeto final da disciplina **Estrutura de Dados Avançada**, do 3º período do curso de Bacharelado em Ciência da Computação.
 
 ---
-## Estrutura do Projeto
+## 🧩 Funcionalidades
+
+O sistema RioLog contempla sete requisitos funcionais (RF1 a RF7), que envolvem a representação e análise de redes fluviais, aplicação de algoritmos de grafos, gerenciamento de pedidos, otimização de cargas e busca de informações.
+
+### RF1 — Representação da rede fluvial
+Implementação da estrutura de grafo para representar os portos e as rotas da rede de transporte fluvial.
+
+### RF2 — Busca em largura (BFS)
+Implementação do algoritmo Breadth-First Search (BFS) para encontrar o menor número de trechos entre dois portos da rede.
+
+### RF3 — Busca em profundidade (DFS)
+Implementação do algoritmo Depth-First Search (DFS) para analisar a conectividade e identificar propriedades da rede.
+
+### RF4 — Union-Find e algoritmo de Kruskal
+Implementação da estrutura Union-Find e do algoritmo de Kruskal para determinar a árvore geradora mínima da rede, considerando os custos das rotas.
+
+### RF5 — Heap e gerenciamento de pedidos
+Implementação de uma estrutura Max-Heap para organizar pedidos de acordo com seus níveis de prioridade, permitindo gerenciar a ordem de atendimento.
+
+### RF6 — Problema da mochila 0/1
+Implementação de diferentes estratégias para selecionar pedidos considerando o peso, o valor e a capacidade máxima de carga da embarcação, buscando maximizar o valor total transportado.
+
+### RF7 — MergeSort e busca binária
+Implementação de um algoritmo genérico de ordenação e de busca binária para localizar pedidos registrados em uma determinada data.
+
+## 💻 Tecnologias e ferramentas
+
+### Linguagens de programação
+- **C++:** desenvolvimento dos módulos principais, estruturas de dados e algoritmos do sistema.
+- **Python:** geração e análise de gráficos dos experimentos de desempenho.
+
+### Compilador
+- **G++ (GNU Compiler Collection):** compilação dos arquivos-fonte em C++.
+
+### Estruturas de dados
+- Grafos com listas de adjacência.
+- Filas.
+- Pilhas.
+- Max-Heap.
+- Union-Find (Conjuntos Disjuntos).
+- Vetores.
+- Matrizes.
+
+### Algoritmos
+- Busca em Largura (BFS).
+- Busca em Profundidade (DFS), recursiva e iterativa.
+- Algoritmo de Kruskal.
+- MergeSort.
+- Busca Binária.
+- Heapsort.
+- Problema da Mochila 0/1 com recursão e programação dinâmica.
+
+### Ferramentas de desenvolvimento
+- **Git:** controle de versão.
+- **GitHub:** hospedagem e colaboração no código-fonte.
+- **GNU Make:** automatização da compilação.
+- **Bash:** criação e execução de scripts de testes automatizados.
+- **Visual Studio Code:** ambiente de desenvolvimento.
+  
+### Sistema operacional utilizado
+Ambientes utilizados durante o desenvolvimento, compilação e execução do projeto.
+- Linux (Ubuntu) - Vinícius
+- Linux (Zorin OS) - Victoria.
+- [Sistema operacional do integrante 3]
+- [Sistema operacional do integrante 4]
+
+## 📁 Estrutura do Projeto
+
+O projeto está organizado em diretórios que separam os arquivos de entrada, os módulos da aplicação, os testes automatizados e os resultados dos experimentos.
 ```text
-logistica-fluvial/
+logisticafluvial/
+│
+├── dados/
+│   ├── pedidos.txt
+│   ├── rede.txt
+│   ├── teste_1k.txt
+│   ├── teste_pedidos_500.txt
+│   └── testes/
+│       ├── pedidos_empate.txt
+│       ├── pedidos_mochila_guloso.txt
+│       ├── pedidos_vazio.txt
+│       ├── rede_ciclo.txt
+│       ├── rede_desconexa.txt
+│       ├── rede_porto_isolado.txt
+│       ├── rede_sem_ciclo.txt
+│       ├── rede_um_porto.txt
+│       └── rede_vazia.txt
+│
+├── resultados/
+│   ├── e1_heap.csv
+│   ├── e2_unionfind.csv
+│   ├── plotar_graficos.py
+│   └── graficos/
+│       ├── E1_aleatorio_razao.png
+│       ├── E1_aleatorio_tempo.png
+│       ├── E1_pior_caso_razao.png
+│       ├── E1_pior_caso_tempo.png
+│       ├── E2_cadeia_razao.png
+│       └── E2_cadeia_tempo.png
+│
+├── src/
+│   ├── Benchmark.cpp
+│   ├── Benchmark.h
+│   ├── BuscaPedidos.cpp
+│   ├── BuscaPedidos.h
+│   ├── gerador.cpp
+│   ├── heap.cpp
+│   ├── heap.h
+│   ├── kruskal.cpp
+│   ├── kruskal.h
+│   ├── LeituraArquivos.cpp
+│   ├── LeituraArquivos.h
+│   ├── main.cpp
+│   ├── MenuPedidos.cpp
+│   ├── MenuPedidos.h
+│   ├── mergesort.h
+│   ├── mochila.cpp
+│   ├── mochila.h
+│   ├── Tipos.h
+│   ├── union_find.cpp
+│   ├── union_find.h
+│
+├── testes/
+│   ├── teste_heap.cpp
+│   ├── teste_integracao_heap.cpp
+│   ├── teste_kruskal.cpp
+│   ├── teste_uf.cpp
+│   └── testes_automatizados.sh
+│
+├── criar_testes.sh
+├── Makefile
+├── DIARIO.md
+├── .gitignore
 ├── README.md
-└── logisticafluvial/
-    ├── Makefile
-    ├── DIARIO.md
-    ├── criar_testes.sh
-    ├── dados/                  # entrada de redes e pedidos
-    ├── src/
-    │   ├── Tipos.h             # estruturas base: porto, aresta e pedido
-    │   ├── LeituraArquivos.*   # carregamento e validação de entradas
-    │   ├── gerador.cpp         # gerador de instâncias para benchmarks
-    │   ├── heap.h / heap.cpp   # Max Heap de pedidos (RF5) e Heapsort
-    │   ├── union_find.*        # estrutura Union Find com 3 modos (RF4 / E2)
-    │   ├── kruskal.*           # árvore/floresta Geradora Mínima (RF4)
-    │   └── main.cpp            # interface de linha de comando principal
-    └── testes/
-        ├── teste_heap.cpp      # testes unitários do Max Heap e Heapsort
-        ├── teste_uf.cpp        # testes unitários do Union-Find (3 modos)
-        ├── teste_kruskal.cpp   # testes unitários do algoritmo Kruskal
-        └── testes_automatizados.sh
+└── app
+```
+
+### Descrição dos diretórios
+
+| Diretório | Descrição |
+|---|---|
+| `dados/` | Armazena os arquivos de entrada utilizados pelo sistema e os dados dos experimentos. |
+| `dados/testes/` | Contém os arquivos utilizados na validação dos requisitos funcionais. |
+| `dados/testes/invalidos/` | Reúne arquivos com dados inválidos para verificar o tratamento de erros. |
+| `dados/testes/rf6/` | Armazena os casos de teste relacionados aos algoritmos da mochila. |
+| `dados/testes/rf7/` | Armazena os casos de teste relacionados à busca de pedidos por data. |
+| `resultados/` | Armazena os resultados dos experimentos e benchmarks, incluindo gráficos e arquivos CSV. |
+| `src/` | Contém os arquivos de implementação e cabeçalhos dos módulos do sistema. |
+| `testes/` | Reúne os testes unitários, de integração e o script de execução dos testes automatizados. |
+
+### Arquivos principais
+
+- **Makefile:** automatiza o processo de compilação do projeto.
+- **DIARIO.md:** registra as atividades e o desenvolvimento realizado pelos integrantes.
+- **criar_testes.sh:** gera os arquivos utilizados nos testes automatizados.
+- **testes/testes_automatizados.sh:** executa os testes automatizados e apresenta os resultados da validação.
+- **README.md:** apresenta informações gerais sobre o projeto, sua estrutura e instruções de utilização.
+
+---
+
+## 🚀 Como executar o projeto
+
+### 1. Pré-requisitos
+
+Antes de executar o RioLog, é necessário ter instalado:
+
+- **Git:** para clonar o repositório.
+- **G++:** compilador de C++.
+- **GNU Make:** para utilizar as instruções de compilação do Makefile, caso disponível.
+
+Para os experimentos e a geração de gráficos, também é necessário:
+
+- **Python 3:** interpretador utilizado pelo script de geração de gráficos.
+- **Bibliotecas Python utilizadas pelo projeto:** necessárias para executar os scripts de análise.
+
+### 2. Clonar o repositório
+
+Abra o terminal e execute:
+
+```bash
+git clone https://github.com/viniciussqr/logistica-fluvial.git
+```
+
+Entre no diretório do projeto:
+
+```bash
+cd logistica-fluvial/logisticafluvial
+```
+
+### 3. Compilar o projeto
+
+Na raiz do diretório `logisticafluvial`, execute:
+
+```bash
+make
+```
+
+Esse comando compila os módulos da aplicação principal e gera o executável `app`.
+
+### 4. Executar o sistema
+
+Após a compilação, execute:
+
+```bash
+./app
+```
+
+O sistema apresentará o menu principal no terminal, permitindo acessar as funcionalidades implementadas.
+
+### 5. Executar os testes automatizados
+
+Para preparar os arquivos de entrada utilizados nos testes:
+
+```bash
+bash criar_testes.sh
+```
+
+Em seguida, execute:
+
+```bash
+bash testes/testes_automatizados.sh
+```
+
+Os resultados serão apresentados diretamente no terminal, indicando os testes aprovados e as possíveis falhas.
+
+## 🧪 Testes automatizados
+
+O projeto possui testes destinados a verificar o funcionamento das estruturas de dados, dos algoritmos e das funcionalidades implementadas.
+
+Os testes são organizados em:
+
+Testes unitários: verificam individualmente estruturas como Heap e Union-Find e algoritmos como Kruskal.
+
+Testes de integração: verificam a interação entre diferentes componentes, como no teste de integração da Heap.
+
+Testes funcionais: verificam o comportamento das funcionalidades do sistema utilizando diferentes arquivos de entrada.
+
+Testes de casos especiais: avaliam situações como arquivos vazios, redes desconexas, portos isolados e empates na seleção de pedidos.
+
+Para preparar os arquivos de teste, execute na raiz do projeto:
+```text
+bash criar_testes.sh
+```
+Para executar a suíte automatizada:
+```text
+bash testes/testes_automatizados.sh
+```
+O script apresenta no terminal o resultado de cada teste, identificando os casos aprovados e as possíveis falhas.
+
+---
+## 🧑‍💻 Equipe do projeto
+* Amarildo da Silva Chagas Junior (https://github.com/amarildoschagasjr)
+* Julia Collier dos Santos (https://github.com/julia-collier)
+* Marcus Vinicius Bastos de Siqueira (https://github.com/viniciussqr)
+* Victoria Yasmim Miranda Maciel (https://github.com/ViMirand)

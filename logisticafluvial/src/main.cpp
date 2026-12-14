@@ -6,14 +6,16 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "LeituraArquivos.h"  
+#include "LeituraArquivos.h"
+#include "Grafo.h"
+#include "BFS.h"
+#include "DFS.h"
 #include "mochila.h"
 #include "BuscaPedidos.h"
 #include "heap.h"
 #include "kruskal.h"
 #include "MenuPedidos.h"   // RF5: submenu da fila por urgencia (heap da B)
 #include "Benchmark.h"     // RF8: experimentos E1 a E4
-
 
 namespace {  // funcoes visiveis somente neste arquivo
 
@@ -26,22 +28,17 @@ std::string pedirCaminho(const std::string& padrao) {
     return c.empty() ? padrao : c;
 }
 
-// Placeholder para opcoes cujo modulo ainda nao foi integrado.
-// Trocar pela chamada real quando A, B ou C entregarem a interface.
-void naoImplementado(const char* nome) {
-    std::cout << "[" << nome << "] ainda nao implementado\n";
-}
-
-// Carrega a rede (RF1). Retorna true se o arquivo era valido.
-// Se der erro, 'rede' fica vazia (garantia de lerRede) e a mensagem
-// de erro e mostrada ao usuario, sem derrubar o programa.
-// Complexidade: O(n + m) por causa de lerRede.
-bool carregarRede(DadosRede& rede) {
+// Carrega a rede (RF1) e constroi o grafo. Retorna true se o arquivo era valido.
+// Se der erro, 'rede' e 'grafo' ficam vazios e a mensagem de erro e exibida.
+// Complexidade: O(n + m).
+bool carregarRede(DadosRede& rede, Grafo& grafo) {
     std::string erro;
     if (!lerRede(pedirCaminho("dados/rede.txt"), rede, erro)) {
+        grafo.limpar();
         std::cout << "Erro: " << erro << "\n";
         return false;
     }
+    grafo.construirDaRede(rede.portos, rede.arestas);
     std::cout << "OK: " << rede.portos.size() << " portos, "
               << rede.arestas.size() << " rotas\n";
     return true;
@@ -73,57 +70,85 @@ bool exigirPedidos(bool& carregados, std::vector<Pedido>& pedidos) {
     return carregados;
 }
 
-void BuscarPedidosPorData(std::vector<Pedido>& pedidos){
+void executarOpcaoBFS(const Grafo& grafo) {
+    std::string sOrig, sDest;
+    std::cout << "ID do porto de origem: ";
+    if (!std::getline(std::cin, sOrig)) return;
+    std::cout << "ID do porto de destino: ";
+    if (!std::getline(std::cin, sDest)) return;
+
+    try {
+        int idOrigem = std::stoi(sOrig);
+        int idDestino = std::stoi(sDest);
+        ResultadoBFS res = BFS::menorCaminho(grafo, idOrigem, idDestino);
+        BFS::exibirResultado(grafo, idOrigem, idDestino, res);
+    } catch (...) {
+        std::cout << "IDs invalidos!\n";
+    }
+}
+
+void executarOpcaoDFS(const Grafo& grafo) {
+    std::string sOrig;
+    std::cout << "ID do porto de origem (-1 para varrer toda a rede): ";
+    if (!std::getline(std::cin, sOrig)) return;
+
+    try {
+        int idOrigem = sOrig.empty() ? -1 : std::stoi(sOrig);
+        ResultadoDFS resRec = DFS::executarRecursiva(grafo, idOrigem);
+        ResultadoDFS resIter = DFS::executarIterativa(grafo, idOrigem);
+        DFS::exibirResultado(grafo, idOrigem, resRec, resIter);
+    } catch (...) {
+        std::cout << "ID invalido!\n";
+    }
+}
+
+void executarBuscaPorData(std::vector<Pedido>& pedidos) {
     std::string data;
     std::cout << "Informe a data (AAAA-MM-DD): ";
     std::getline(std::cin, data);
-    std::vector<Pedido> encontrados =
-        BuscarPedidosPorData(pedidos, data);
+    std::vector<Pedido> encontrados = ::BuscarPedidosPorData(pedidos, data);
     if (encontrados.empty()) {
         std::cout << "Nenhum pedido encontrado para essa data.\n";
-    }
-    else {
-        std::cout << "Pedidos encontrados: "
-                << encontrados.size() << "\n";
-
+    } else {
+        std::cout << "Pedidos encontrados: " << encontrados.size() << "\n";
         for (const Pedido& pedido : encontrados) {
             ExibirPedido(pedido);
         }
     }
 }
 
-void exibirResultado(const ResultadoMochila& resultado) {
-    cout << "\nResultado da Mochila\n";
-    cout << "Valor total: R$ " << resultado.valorTotal << "\n";
-    cout << "Pedidos selecionados:\n";
+void exibirResultadoMochila(const ResultadoMochila& resultado) {
+    std::cout << "\nResultado da Mochila\n";
+    std::cout << "Valor total: R$ " << resultado.valorTotal << "\n";
+    std::cout << "Pedidos selecionados:\n";
 
     for (const Pedido& pedido : resultado.pedidosSelecionados) {
         ExibirPedido(pedido);
     }
 }
 
-void EscolhasMochila(int escolha, int capacidade, std::vector<Pedido>& pedidos){
-    switch(escolha){
-        case 1:{
+void EscolhasMochila(int escolha, int capacidade, std::vector<Pedido>& pedidos) {
+    switch (escolha) {
+        case 1: {
             CadastrarPedido(pedidos);
             break;
         }
-        case 2:{
+        case 2: {
             ResultadoMochila resultado = MochilaGulosa(pedidos, capacidade);
-            exibirResultado(resultado);
+            exibirResultadoMochila(resultado);
             break;
         }
-        case 3:{
-            ResultadoMochila resultado = MochilaRecursiva(pedidos, capacidade, static_cast<int>(pedidos.size()));  
-            exibirResultado(resultado); 
+        case 3: {
+            ResultadoMochila resultado = MochilaRecursiva(pedidos, capacidade, static_cast<int>(pedidos.size()));
+            exibirResultadoMochila(resultado);
             break;
         }
-        case 4:{
+        case 4: {
             ResultadoMochila resultado = MochilaProgramacaoDinamica(pedidos, capacidade);
-            exibirResultado(resultado);
+            exibirResultadoMochila(resultado);
             break;
         }
-        case 5:{
+        case 5: {
             ListarPedidos(pedidos);
             break;
         }
@@ -133,6 +158,7 @@ void EscolhasMochila(int escolha, int capacidade, std::vector<Pedido>& pedidos){
         }
     }
 }
+
 void executarOpcaoKruskal(const DadosRede& rede) {
     std::cout << "\nCriterio de otimizacao:\n"
               << "1 - Menor Custo\n"
@@ -140,7 +166,7 @@ void executarOpcaoKruskal(const DadosRede& rede) {
               << "3 - Menor Tempo (horas)\n"
               << "Escolha: ";
     std::string linha;
-    if (!std::getline(std::cin, linha)) return; //verifica se a leitura falhou ou a entrada foi cancelada, getline permite ler a linha inteira
+    if (!std::getline(std::cin, linha)) return;
 
     CriterioMST criterio = CriterioMST::CUSTO;
     if (linha == "2") criterio = CriterioMST::DISTANCIA;
@@ -149,10 +175,10 @@ void executarOpcaoKruskal(const DadosRede& rede) {
         std::cout << "Opcao invalida, usando Custo como padrao.\n";
     }
 
-    ResultadoKruskal res = executarKruskal( //res recebe a execução do kruskal
-        static_cast<int>(rede.portos.size()), //obtem a qtd de portos existentes
-        rede.arestas, //envia a lista de conexões entre os portos
-        criterio //envia o criterio escolhido
+    ResultadoKruskal res = executarKruskal(
+        static_cast<int>(rede.portos.size()),
+        rede.arestas,
+        criterio
     );
 
     std::cout << "\n=== Resultado Kruskal (RF4) ===\n"
@@ -171,76 +197,11 @@ void executarOpcaoKruskal(const DadosRede& rede) {
     }
 }
 
-void executarOpcaoHeap(const std::vector<Pedido>& pedidos) { //recebe um vetor de pedidor por referencia, cada elemento representa um pedido
-    MaxHeapPedidos heap;
-    heap.construirMaxHeap(pedidos); //transforma os pedidos em uma estrutura max heap
-
-    int sub = -1; //armazena a opção escolhida no menu
-    while (sub != 0) {
-        std::cout << "\n=== Fila de Urgencia - Max-Heap (RF5) ===\n"
-                  << "1 - Consultar pedido mais urgente (O(1))\n"
-                  << "2 - Extrair/atender pedido mais urgente (O(log n))\n"
-                  << "3 - Alterar urgencia de um pedido (O(log n))\n"
-                  << "4 - Exibir relatorio ordenado por urgencia (Heapsort)\n"
-                  << "0 - Voltar\n> ";
-        std::string linha;
-        if (!std::getline(std::cin, linha)) break; //se a leitura falhar, break
-        try { sub = std::stoi(linha); } //converte string para int
-        catch (...) { 
-            std::cout << "Entrada invalida!\n"; 
-            continue; 
-        }
-
-        if (sub == 1) {
-            if (heap.vazio()) { 
-                std::cout << "Heap vazio\n"; 
-                continue; 
-            }
-            ExibirPedido(heap.consultarMax());
-        } else if (sub == 2) {
-            if (heap.vazio()) { 
-                std::cout << "Heap vazio\n"; 
-                continue; 
-            }
-            std::cout << "Pedido atendido:\n";
-            ExibirPedido(heap.extrairMax()); //remove o pedido mais urgente (reorganiza a estrutura)
-        } else if (sub == 3) {
-            if (heap.vazio()) { 
-                std::cout << "Heap vazio\n"; 
-                continue; 
-            }
-            std::cout << "ID do pedido: ";
-            std::string sId;
-            if (!std::getline(std::cin, sId)) break;
-            std::cout << "Nova urgencia: ";
-            std::string sUrg;
-            if (!std::getline(std::cin, sUrg)) break;
-            try {
-                int id = std::stoi(sId); //conversão de string para int
-                int novaUrg = std::stoi(sUrg);
-                if (heap.alterarPrioridade(id, novaUrg)) {
-                    std::cout << "Prioridade atualizada com sucesso\n";
-                } else {
-                    std::cout << "Pedido nao encontrado no heap\n";
-                }
-            } catch (...) {
-                std::cout << "Valores invalidos\n";
-            }
-        } else if (sub == 4) {
-            std::vector<Pedido> ordenados = MaxHeapPedidos::gerarRelatorioOrd(pedidos);
-            std::cout << "Total de pedidos ordenados: " << ordenados.size() << "\n";
-            for (const Pedido& p : ordenados) {
-                ExibirPedido(p);
-            }
-        } else if (sub != 0) {
-            std::cout << "Opcao invalida!\n";
-        }
-    }
-}
 } // namespace
 
 int main() {
     DadosRede rede;                  // portos + arestas validados
+    Grafo grafo;                     // representacao em lista de adjacencia (RF1-RF3)
     std::vector<Pedido> pedidos;     // pedidos validados
     bool redeCarregada = false;
     bool pedidosCarregados = false;
@@ -249,12 +210,6 @@ int main() {
     std::string linha;
     int opcao = -1;
 
-    // Invariante do laco: a cada inicio de iteracao,
-    //  (1) redeCarregada == true  <=>  'rede' guarda dados validos da ultima
-    //      carga bem-sucedida (uma carga falha zera a flag e esvazia 'rede');
-    //  (2) pedidosCarregados == true  <=>  'pedidos' guarda dados validos;
-    //  (3) opcao != 0, ou seja, o usuario ainda nao pediu para sair.
-    // Termina quando o usuario digita 0 ou a entrada acaba (EOF / Ctrl+D).
     while (opcao != 0) {
         std::cout << "\n=== RioLog ===\n"
                   << "1) Carregar rede e resumo (RF1)\n"
@@ -267,35 +222,34 @@ int main() {
                   << "8) Benchmark (RF8)\n"
                   << "0) Sair\n> ";
 
-        // getline + stoi em vez de 'cin >> int': se o usuario digitar letra,
-        // cin entraria em estado de falha e o laco ficaria infinito.
         if (!std::getline(std::cin, linha)) break;   // EOF
         try { opcao = std::stoi(linha); }
         catch (...) { std::cout << "Entrada invalida\n"; opcao = -1; continue; }
 
         switch (opcao) {
             case 1:
-                // Se a nova carga falhar, a flag volta a false (rede esta vazia).
-                redeCarregada = carregarRede(rede);
-                // TODO: chamar o resumo do A (graus de entrada/saida)
+                redeCarregada = carregarRede(rede, grafo);
+                if (redeCarregada) {
+                    grafo.exibirResumo();   // RF1
+                }
                 break;
             case 2:
                 if (!exigirRede(redeCarregada)) break;
-                naoImplementado("RF2");   // TODO: BFS do A
+                executarOpcaoBFS(grafo);   // RF2
                 break;
             case 3:
                 if (!exigirRede(redeCarregada)) break;
-                naoImplementado("RF3");   // TODO: DFS do A
+                executarOpcaoDFS(grafo);   // RF3
                 break;
             case 4:
                 if (!exigirRede(redeCarregada)) break;
-                executarOpcaoKruskal(rede);   // TODO: Kruskal do B
+                executarOpcaoKruskal(rede);   // RF4
                 break;
             case 5:
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
                 menuFilaUrgencia(filaUrgencia, pedidos);   // RF5
                 break;
-            case 6:{
+            case 6: {
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
                 std::cout << "Informe a capacidade da mochila (em kg): ";
                 std::string linhaCapacidade;
@@ -307,42 +261,40 @@ int main() {
                         std::cout << "A capacidade deve ser maior que zero.\n";
                         break;
                     }
-                }
-                catch (...) {
+                } catch (...) {
                     std::cout << "Capacidade invalida!\n";
                     break;
                 }
-                std::cout<<"Há 5 formas de visualizar a escolha de pedidos e fazer o uso da mochila."<<endl;
-                std::cout<<"1- Adicionar pedido."<<endl;
-                std::cout<<"2- Mochila Gulosa (Escolha da melhor configuração de pedidos de forma gulosa)"<<endl;
-                std::cout<<"3- Mochila Recursiva (Escolha da melhor configuração de forma ingênua.)"<<endl;
-                std::cout<<"4- Mochila Dinâmica (Procura da melhor configuração da mochila com programação dinâmica.)"<<endl;
-                std::cout<<"5- Listar TODOS OS PEDIDOS, não somente os que cabem na mochila."<<endl;
-                std::cout<<"Escolha uma delas: ";
+                std::cout << "Ha 5 formas de visualizar a escolha de pedidos e fazer o uso da mochila.\n"
+                          << "1- Adicionar pedido.\n"
+                          << "2- Mochila Gulosa (Escolha da melhor configuracao de pedidos de forma gulosa)\n"
+                          << "3- Mochila Recursiva (Escolha da melhor configuracao de forma ingenua)\n"
+                          << "4- Mochila Dinamica (Procura da melhor configuracao da mochila com programacao dinamica)\n"
+                          << "5- Listar TODOS OS PEDIDOS, nao somente os que cabem na mochila.\n"
+                          << "Escolha uma delas: ";
                 std::string linhaEscolha;
                 if (!std::getline(std::cin, linhaEscolha)) break;
                 int escolha;
                 try {
                     escolha = std::stoi(linhaEscolha);
-                }
-                catch (...) {
+                } catch (...) {
                     std::cout << "Entrada invalida!\n";
                     break;
                 }
                 EscolhasMochila(escolha, capacidade, pedidos);
                 break;
             }
-            case 7:{
+            case 7: {
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
-                BuscarPedidosPorData(pedidos);
+                executarBuscaPorData(pedidos);
                 break;
             }
-            case 8: 
-                menuBenchmark(); 
-                break;   // TODO: Benchmark (meu)
-            case 0: 
+            case 8:
+                menuBenchmark();
                 break;
-            default: 
+            case 0:
+                break;
+            default:
                 std::cout << "Opcao inexistente\n";
         }
     }
