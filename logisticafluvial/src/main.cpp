@@ -7,7 +7,8 @@
 #include <string>
 #include <vector>
 #include "LeituraArquivos.h"  
-#include "mochila.h"  
+#include "mochila.h"
+#include "BuscaPedidos.h"
 
 
 namespace {  // funcoes visiveis somente neste arquivo
@@ -66,6 +67,25 @@ bool exigirRede(bool carregada) {
 bool exigirPedidos(bool& carregados, std::vector<Pedido>& pedidos) {
     if (!carregados) carregados = carregarPedidos(pedidos);
     return carregados;
+}
+
+void BuscarPedidosPorData(std::vector<Pedido>& pedidos){
+    std::string data;
+    std::cout << "Informe a data (AAAA-MM-DD): ";
+    std::getline(std::cin, data);
+    std::vector<Pedido> encontrados =
+        BuscarPedidosPorData(pedidos, data);
+    if (encontrados.empty()) {
+        std::cout << "Nenhum pedido encontrado para essa data.\n";
+    }
+    else {
+        std::cout << "Pedidos encontrados: "
+                << encontrados.size() << "\n";
+
+        for (const Pedido& pedido : encontrados) {
+            ExibirPedido(pedido);
+        }
+    }
 }
 
 void exibirResultado(const ResultadoMochila& resultado) {
@@ -169,7 +189,21 @@ int main() {
                 break;
             case 6:{
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
-                int capacidade = 1000; //Alterar essa capacidade para ser atualizada durante o uso do programa!!!
+                std::cout << "Informe a capacidade da mochila (em kg): ";
+                std::string linhaCapacidade;
+                if (!std::getline(std::cin, linhaCapacidade)) break;
+                int capacidade;
+                try {
+                    capacidade = std::stoi(linhaCapacidade);
+                    if (capacidade <= 0) {
+                        std::cout << "A capacidade deve ser maior que zero.\n";
+                        break;
+                    }
+                }
+                catch (...) {
+                    std::cout << "Capacidade invalida!\n";
+                    break;
+                }
                 std::cout<<"Há 5 formas de visualizar a escolha de pedidos e fazer o uso da mochila."<<endl;
                 std::cout<<"1- Adicionar pedido."<<endl;
                 std::cout<<"2- Mochila Gulosa (Escolha da melhor configuração de pedidos de forma gulosa)"<<endl;
@@ -190,10 +224,11 @@ int main() {
                 EscolhasMochila(escolha, capacidade, pedidos);
                 break;
             }
-            case 7:
+            case 7:{
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
-                naoImplementado("RF7");   // TODO: Mergesort + busca binaria do C
+                BuscarPedidosPorData(pedidos);
                 break;
+            }
             case 8: naoImplementado("RF8"); break;   // TODO: Benchmark (meu)
             case 0: break;
             default: std::cout << "Opcao inexistente\n";
