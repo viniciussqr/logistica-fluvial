@@ -100,17 +100,44 @@ Implementação de um algoritmo genérico de ordenação e de busca binária par
 
 ## 💻 Tecnologias e ferramentas
 
-Linguagem de programação:
+### Linguagens de programação
+- **C++:** desenvolvimento dos módulos principais, estruturas de dados e algoritmos do sistema.
+- **Python:** geração e análise de gráficos dos experimentos de desempenho.
 
-Compilador:
+### Compilador
+- **G++ (GNU Compiler Collection):** compilação dos arquivos-fonte em C++.
 
-Estruturas de dados:
+### Estruturas de dados
+- Grafos com listas de adjacência.
+- Filas.
+- Pilhas.
+- Max-Heap.
+- Union-Find (Conjuntos Disjuntos).
+- Vetores.
+- Matrizes.
 
-Algoritmos:
+### Algoritmos
+- Busca em Largura (BFS).
+- Busca em Profundidade (DFS), recursiva e iterativa.
+- Algoritmo de Kruskal.
+- MergeSort.
+- Busca Binária.
+- Heapsort.
+- Problema da Mochila 0/1 com recursão e programação dinâmica.
 
-Ferramentas de desenvolvimento:
-
-Sistema operacional utilizado:
+### Ferramentas de desenvolvimento
+- **Git:** controle de versão.
+- **GitHub:** hospedagem e colaboração no código-fonte.
+- **GNU Make:** automatização da compilação.
+- **Bash:** criação e execução de scripts de testes automatizados.
+- **Visual Studio Code:** ambiente de desenvolvimento.
+  
+### Sistema operacional utilizado
+Ambientes utilizados durante o desenvolvimento, compilação e execução do projeto.
+- [Sistema operacional do integrante 1]
+- Linux (Zorin OS) - Victoria
+- [Sistema operacional do integrante 3]
+- [Sistema operacional do integrante 4]
 
 ## 📁 Estrutura do Projeto
 
