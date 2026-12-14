@@ -37,7 +37,7 @@ void ExibirPedido(const Pedido &pedido){
 
 void ListarPedidos(const vector<Pedido>& pedidos) {
 
-    cout << "\n========== LISTA DE PEDIDOS ==========\n";
+    cout << "\nLISTA DE PEDIDOS\n";
     if (pedidos.empty()) {
         cout << "Nenhum pedido cadastrado ou carregado.\n";
         return;
