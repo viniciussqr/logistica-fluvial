@@ -204,8 +204,6 @@ make
 
 Esse comando compila os módulos da aplicação principal e gera o executável `app`.
 
-**Observação:** o arquivo `src/gerador.cpp` possui uma função `main()` própria e deve ser compilado separadamente, quando necessário.
-
 ### 4. Executar o sistema
 
 Após a compilação, execute:
