@@ -2,7 +2,9 @@
 // Created by amarildochagasjr on 12/12/26.
 //
 
-#pragma once
+#ifndef Tipos_h
+#define Tipos_h
+
 #include <string>
 
 struct Porto {
@@ -27,3 +29,5 @@ struct Pedido {
     int valorFrete;
     int urgencia;       // 1 a 5
 };
+
+#endif 

@@ -7,6 +7,10 @@ cd "$(dirname "$0")/.." || exit 1
 
 falhas=0
 
+# Relatorio dos resultados da RF6
+RELATORIO_RF6="resultados_rf6.csv"
+echo "Cenario;Algoritmo;Capacidade (kg);Esperado (R$);Obtido (R$);Status" > "$RELATORIO_RF6"
+
 # Roda a opcao 1 do menu com o arquivo $1 e devolve a saida.
 rodar() { printf '1\n%s\n0\n' "$1" | ./app; }
 # Executa a opcao 6 (mochila)
@@ -20,16 +24,29 @@ rodar_rf7() {
 testa_rf6() {
     arquivo="$1"
     capacidade="$2"
-    opcao="$3"
+    algoritmo="$3"
     esperado="$4"
     nome="$5"
 
-    saida=$(rodar_rf6 "$arquivo" "$capacidade" "$opcao")
+    # Executa o teste e captura a saida
+    saida=$(rodar_rf6 "$arquivo" "$capacidade" "$algoritmo")
 
-    if printf '%s\n' "$saida" | grep -Fq "Valor total: R$ $esperado"; then
+    # Extrai o valor total retornado pelo programa
+    obtido=$(echo "$saida" | sed -n 's/.*Valor total: R$ *//p' | tail -n 1 | tr -d '\r')
+
+    # Identifica o algoritmo
+    case "$algoritmo" in
+        2) nome_algoritmo="Guloso" ;;
+        3) nome_algoritmo="Recursivo" ;;
+        4) nome_algoritmo="Dinamico" ;;
+        *) nome_algoritmo="Desconhecido" ;;
+    esac
+
+    # Compara o resultado esperado com o obtido
+    if [ "$obtido" = "$esperado" ]; then
         echo "OK    RF6 - $nome"
     else
-        echo "FALHA RF6 - $nome (esperava valor R$ $esperado)"
+        echo "FALHA RF6 - $nome (esperado: $esperado, obtido: ${obtido:-não encontrado})"
         falhas=$((falhas + 1))
     fi
 }
@@ -89,15 +106,59 @@ testa_valido dados/testes/rede_vazia.txt           "0 portos, 0 rotas"
 testa_valido dados/testes/rede_um_porto.txt        "1 portos, 0 rotas"
 
 echo "--- RF6: mochila ---"
-testa_rf6 dados/testes/pedidos_mochila_guloso.txt 1000 2 3200 "guloso"
-testa_rf6 dados/testes/pedidos_mochila_guloso.txt 1000 3 4400 "recursivo"
-testa_rf6 dados/testes/pedidos_mochila_guloso.txt 1000 4 4400 "dinamico"
+
+# Contraexemplo do algoritmo guloso
+testa_rf6 dados/testes/rf6/pedidos_mochila_guloso.txt 1000 2 3200 "guloso - contraexemplo"
+testa_rf6 dados/testes/rf6/pedidos_mochila_guloso.txt 1000 3 4400 "recursivo - contraexemplo"
+testa_rf6 dados/testes/rf6/pedidos_mochila_guloso.txt 1000 4 4400 "dinamico - contraexemplo"
+
+# Todos os pedidos cabem na mochila
+testa_rf6 dados/testes/rf6/todos_cabem.txt 100 2 280 "todos cabem - guloso"
+testa_rf6 dados/testes/rf6/todos_cabem.txt 100 3 280 "todos cabem - recursivo"
+testa_rf6 dados/testes/rf6/todos_cabem.txt 100 4 280 "todos cabem - dinamico"
+
+# Nenhum pedido cabe na mochila
+testa_rf6 dados/testes/rf6/nenhum_cabe.txt 5 2 0 "nenhum cabe - guloso"
+testa_rf6 dados/testes/rf6/nenhum_cabe.txt 5 3 0 "nenhum cabe - recursivo"
+testa_rf6 dados/testes/rf6/nenhum_cabe.txt 5 4 0 "nenhum cabe - dinamico"
+
+# Capacidade exata
+testa_rf6 dados/testes/rf6/capacidade_exata.txt 10 2 110 "capacidade exata - guloso"
+testa_rf6 dados/testes/rf6/capacidade_exata.txt 10 3 110 "capacidade exata - recursivo"
+testa_rf6 dados/testes/rf6/capacidade_exata.txt 10 4 110 "capacidade exata - dinamico"
+
+# Melhor combinação de pedidos
+testa_rf6 dados/testes/rf6/melhor_combinacao.txt 10 2 30 "melhor combinacao - guloso"
+testa_rf6 dados/testes/rf6/melhor_combinacao.txt 10 3 48 "melhor combinacao - recursivo"
+testa_rf6 dados/testes/rf6/melhor_combinacao.txt 10 4 48 "melhor combinacao - dinamico"
+
+# Empate na razão valor/peso
+testa_rf6 dados/testes/rf6/empate_razao.txt 5 2 50 "empate de razao - guloso"
+testa_rf6 dados/testes/rf6/empate_razao.txt 5 3 50 "empate de razao - recursivo"
+testa_rf6 dados/testes/rf6/empate_razao.txt 5 4 50 "empate de razao - dinamico"
 
 echo "--- RF7: busca por data ---"
-testa_rf7 dados/testes/pedidos_empate.txt 2026-11-20 3 "tres pedidos na mesma data"
-testa_rf7 dados/testes/pedidos_empate.txt 2026-11-25 2 "dois pedidos na mesma data"
-testa_rf7 dados/testes/pedidos_empate.txt 2026-11-30 0 "data inexistente"
-testa_rf7 dados/testes/pedidos_vazio.txt 2026-11-20 0 "arquivo vazio"
+
+# Datas desordenadas e repetidas
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-20 2 "datas desordenadas - duas ocorrencias"
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-25 2 "datas repetidas - duas ocorrencias"
+
+# Busca nas extremidades
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-18 1 "primeira data"
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-30 1 "ultima data"
+
+# Busca de datas intermediarias
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-22 1 "data intermediaria existente"
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-24 0 "data intermediaria inexistente"
+
+# Datas fora do intervalo
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-11-17 0 "data anterior"
+testa_rf7 dados/testes/rf7/datas_desordenadas.txt 2026-12-01 0 "data posterior"
+
+# Casos especiais
+testa_rf7 dados/testes/rf7/todos_mesma_data.txt 2026-11-20 4 "todos na mesma data"
+testa_rf7 dados/testes/rf7/pedido_unico.txt 2026-11-20 1 "pedido unico"
+testa_rf7 dados/testes/rf7/pedidos_vazio.txt 2026-11-20 0 "arquivo vazio"
 
 echo "--- invalidos ---"
 I=dados/testes/invalidos

@@ -6,7 +6,9 @@
 //    (nunca dados pela metade).
 //  - Depois de lerRede, portos[i].id == i, entao o id serve de indice
 //    direto na lista de adjacencia do grafo (A).
-#pragma once
+#ifndef LeituraArquivos_h
+#define LeituraArquivos_h
+
 #include <string>
 #include <vector>
 #include "Tipos.h"
@@ -18,3 +20,5 @@ struct DadosRede {
 
 bool lerRede(const std::string& caminho, DadosRede& saida, std::string& erro);
 bool lerPedidos(const std::string& caminho, std::vector<Pedido>& saida, std::string& erro);
+bool lerPedidoLinha(const std::string& linha, Pedido& p, std::string& motivo);
+#endif
