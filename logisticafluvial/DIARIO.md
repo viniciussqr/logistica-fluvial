@@ -23,9 +23,24 @@
     Criação e desenvolvimento da Ordenação e Busca de pedidos por data
 
 ## AMARILDO DA SILVA CHAGAS JUNIOR
-### 12.DEZ.2026 (07:00 - 11:00):
+### 12.DEZ.2026 (07:00 - 14:00):
     Criação da Estrutura de pastas
     Criação de Tipos.h
     Criação do Makefile
     Criação do main.cpp
     Criação do gerador.cpp
+<<<<<<< Updated upstream
+=======
+
+### 13.DEZ.2026 (20:00 - 06:30 (14.DEZ.2026))
+    Após subirem o heap e union_find, foram feitas as seguintes atualizações:
+        Atualização de LeituraArquivos.h
+        Atualização de LeituraArquivos.cpp
+        Criação do MenuPedidos.h
+        Criação do MenuPedidos.cpp
+        Criação do Benchmark.h
+        Criação do Benchmark.cpp
+        Atualização do main.cpp
+        Atualização do Makefile
+        Criação do gerador de gráficos em Python
+>>>>>>> Stashed changes

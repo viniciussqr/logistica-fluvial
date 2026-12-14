@@ -6,10 +6,16 @@
 #include <iostream>
 #include <string>
 #include <vector>
+<<<<<<< Updated upstream
 #include "LeituraArquivos.h"  
 #include "mochila.h"
 #include "BuscaPedidos.h"
 
+=======
+#include "LeituraArquivos.h"
+#include "MenuPedidos.h"   // RF5: submenu da fila por urgencia (heap da B)
+#include "Benchmark.h"     // RF8: experimentos E1 a E4
+>>>>>>> Stashed changes
 
 namespace {  // funcoes visiveis somente neste arquivo
 
@@ -137,6 +143,7 @@ int main() {
     std::vector<Pedido> pedidos;     // pedidos validados
     bool redeCarregada = false;
     bool pedidosCarregados = false;
+    EstadoFila filaUrgencia;         // heap + espelho; persiste entre visitas a opcao 5
 
     std::string linha;
     int opcao = -1;
@@ -185,7 +192,7 @@ int main() {
                 break;
             case 5:
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
-                naoImplementado("RF5");   // TODO: Heap do B
+                menuFilaUrgencia(filaUrgencia, pedidos);   // RF5
                 break;
             case 6:{
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
@@ -228,8 +235,12 @@ int main() {
                 if (!exigirPedidos(pedidosCarregados, pedidos)) break;
                 BuscarPedidosPorData(pedidos);
                 break;
+<<<<<<< Updated upstream
             }
             case 8: naoImplementado("RF8"); break;   // TODO: Benchmark (meu)
+=======
+            case 8: menuBenchmark(); break;   // RF8 (E1 e E2 prontos; E3 e E4 aguardam o C)
+>>>>>>> Stashed changes
             case 0: break;
             default: std::cout << "Opcao inexistente\n";
         }

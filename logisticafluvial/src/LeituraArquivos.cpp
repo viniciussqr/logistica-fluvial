@@ -180,6 +180,32 @@ bool lerRede(const std::string& caminho, DadosRede& saida, std::string& erro) {
     return true;
 }
 
+// Valida e converte UMA linha de pedido: "id cliente data peso valor urgencia".
+// Devolve false e o 'motivo' (sem numero de linha) se algo estiver errado.
+// Usada por lerPedidos (arquivo) e pelo menu (pedido digitado na hora).
+// Complexidade: O(tamanho da linha).
+bool lerPedidoLinha(const std::string& linha, Pedido& p, std::string& motivo) {
+    std::istringstream iss(linha);
+    std::string extra;
+    // O cliente e UMA palavra (sem espacos): 'iss >> p.cliente' le ate o
+    // primeiro espaco. Isso segue o exemplo do enunciado ("MercadoCoari").
+    // A data tambem e lida como texto e validada logo abaixo.
+    if (!(iss >> p.id >> p.cliente >> p.data >> p.pesoKg >> p.valorFrete >> p.urgencia)
+        || (iss >> extra)) {
+        motivo = "pedido deve ter: id cliente data peso valor urgencia";
+        return false;
+    }
+    // O heap (B) guarda a posicao de cada pedido num vetor INDEXADO PELO ID:
+    // um id gigante faria esse vetor tentar alocar gigabytes. Por isso o id
+    // fica limitado ao mesmo LIMITE usado nos cabecalhos.
+    if (p.id < 0 || p.id > LIMITE) { motivo = "id do pedido deve estar entre 0 e " + std::to_string(LIMITE); return false; }
+    if (!dataValida(p.data)) { motivo = "data deve ser AAAA-MM-DD valida"; return false; }
+    // Peso 0 e aceito de proposito (caso-limite "capacidade zero").
+    if (p.pesoKg < 0 || p.valorFrete < 0) { motivo = "peso e valor nao podem ser negativos"; return false; }
+    if (p.urgencia < 1 || p.urgencia > 5) { motivo = "urgencia deve estar entre 1 e 5"; return false; }
+    return true;
+}
+
 // Le pedidos.txt. Formato:
 //   k
 //   k linhas:  id cliente data(AAAA-MM-DD) peso_kg valor_frete urgencia(1-5)
@@ -219,20 +245,11 @@ bool lerPedidos(const std::string& caminho, std::vector<Pedido>& saida, std::str
             erro = "esperava " + std::to_string(k) + " pedidos, encontrei " + std::to_string(i);
             return false;
         }
-        std::istringstream iss(linha);
         Pedido p;
-        // O cliente e UMA palavra (sem espacos): 'iss >> p.cliente' le ate o
-        // primeiro espaco. Isso segue o exemplo do enunciado
-        // ("MercadoCoari"). A data tambem e lida como texto e validada abaixo.
-        if (!(iss >> p.id >> p.cliente >> p.data >> p.pesoKg >> p.valorFrete >> p.urgencia)
-            || (iss >> extra)) {
-            erro = msg(num, "pedido deve ter: id cliente data peso valor urgencia");
-            return false;
-        }
-        if (!dataValida(p.data)) { erro = msg(num, "data deve ser AAAA-MM-DD valida"); return false; }
-        // Peso 0 e aceito de proposito (caso-limite "capacidade zero").
-        if (p.pesoKg < 0 || p.valorFrete < 0) { erro = msg(num, "peso e valor nao podem ser negativos"); return false; }
-        if (p.urgencia < 1 || p.urgencia > 5) { erro = msg(num, "urgencia deve estar entre 1 e 5"); return false; }
+        std::string motivo;
+        // A validacao de UMA linha vive em lerPedidoLinha (reaproveitada pelo
+        // menu ao inserir um pedido). Aqui so acrescentamos o numero da linha.
+        if (!lerPedidoLinha(linha, p, motivo)) { erro = msg(num, motivo); return false; }
         pedidos.push_back(p);
     }
 
