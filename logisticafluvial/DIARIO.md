@@ -2,18 +2,22 @@
 
 ## Integrante A
 ## JÚLIA COLLIER DOS SANTOS
-### 13.DEZ.2026 (09:00 - 12:30):
-    Criação e desenvolvimento do heap.h e heap.cpp (Max-Heap de pedidos - RF5)
-    Criação e execução do teste_heap.cpp
-    Correção de case-sensitivity do include Tipos.h no heap.h
-    Criação e execução do teste_integracao_heap.cpp com LeituraArquivos.h
-### 13.DEZ.2026 (14:00 - 18:30):
-    Criação e desenvolvimento do union_find.h e union_find.cpp (union-by-rank e path compression - RF4)
-    Criação e execução do teste_uf.cpp
-### 13.DEZ.2026 (19:00 - 23:55):
-    Criação e desenvolvimento do kruskal.h e kruskal.cpp (árvore/floresta geradora mínima - RF4)
-    Integração do Kruskal com o MergeSort da equipe (RF7)
-    Criação e execução do teste_kruskal.cpp (grafos conexos, desconexos e casos-limite)
+### 12.DEZ.2026 (10:00 - 20:00) E 13.DEZ.2026 (05:00 - 07:10):
+    Criação e desenvolvimento do heap.h e heap.cpp (Max-Heap de pedidos e Heapsort - RF5)
+    Criação e execução dos testes unitários do MaxHeapPedidos e Heapsort
+### 13.DEZ.2026 (11:35 - 19:40):
+    Merge do PR #1 (feature/parte-b-heap) na main
+    Criação e desenvolvimento do union_find.h e union_find.cpp (modos INGENUO, RANK e RANK_PATH_COMPRESS - RF4)
+    Criação e execução dos testes unitários dos 3 modos do Union-Find
+    Merge do PR #2 (feature/parte-b-heap-kruskal) e atualização da estrutura do projeto no README.md
+### 13.DEZ.2026 - 14.DEZ.2026 (22:30 - 00:25):
+    Criação e desenvolvimento do kruskal.h e kruskal.cpp (árvore/floresta geradora mínima com critérios CUSTO, DISTANCIA e TEMPO - RF4)
+    Correção de case-sensitivity do include Tipos.h e validação da integração do Heap com LeituraArquivos.h
+    Integração do Kruskal com o MergeSort da equipe (RF7) e merge do PR #5 na main
+### 14.DEZ.2026 (09:20 - 11:00):
+    Resolução de conflitos e integração do Kruskal (RF4) e do Max-Heap (RF5) ao menu principal em main.cpp
+    Criação e execução do teste_integracao_kruskal.cpp com LeituraArquivos.h (critérios CUSTO, DISTANCIA e TEMPO, modos do Union-Find, grafo desconexo e grafo sem arestas)
+    Atualização final do diário de bordo e preparação do relatório técnico
     
 ## VICTORIA YASMIM MIRANDA MACIEL
 ### 13.DEZ.2026(11:00 - 02:00)
