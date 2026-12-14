@@ -67,8 +67,8 @@ Implementação de um algoritmo genérico de ordenação e de busca binária par
 ### Sistema operacional utilizado
 Ambientes utilizados durante o desenvolvimento, compilação e execução do projeto.
 - Linux (Ubuntu) - Vinícius
+- Windows 11 - Julia
 - Linux (Zorin OS) - Victoria.
-- [Sistema operacional do integrante 3]
 - [Sistema operacional do integrante 4]
 
 ## 📁 Estrutura do Projeto
