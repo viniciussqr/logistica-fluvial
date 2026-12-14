@@ -1,7 +1,7 @@
 #ifndef heap_h
 #define heap_h
 #include <vector>
-#include "tipos.h"
+#include "Tipos.h"
 
 using namespace std;
 

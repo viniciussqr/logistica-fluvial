@@ -37,8 +37,8 @@ void MaxHeapPedidos::siftUp(size_t i) {
     }
     colocarNaPosicao(i, move(valor));
 }
-/*guarda o pedido que vai subir de valor > verifica se tem pai e compara a prioridade do pai com a do pedido
-se tiver prioridade menor, troca, continua até ficar na posição certa*/
+/*guarda o pedido que será reposicionado > compara sua prioridade com a do pai e realiza trocas enquanto
+o pedido tiver mais prioridade, até encontrar a posição correta*/
 
 /*complexidade O(log n)
 invariante: subarvores enraizadas em esq(i) e dir(i) são max heap dentro dos primeiros n elementos*/
@@ -108,7 +108,7 @@ bool MaxHeapPedidos::alterarPrioridade(int idPedido, int novaUrgencia) {
         return false;
     }
     int urgenciaAntiga = dados[idx].urgencia; //guarda a urgencia antiga
-    dados[idx].urgencia = novaUrgencia; //att a nova
+    dados[idx].urgencia = novaUrgencia; //att a urgencia do pedido
     if (novaUrgencia > urgenciaAntiga) {
         siftUp(static_cast<size_t>(idx));
     } else if (novaUrgencia < urgenciaAntiga) {
@@ -118,7 +118,7 @@ bool MaxHeapPedidos::alterarPrioridade(int idPedido, int novaUrgencia) {
 }
 
 /*construcao de max heap com algoritmo de floyd (lote, recebe uma lista e transforma em heap)
-complexidade O(n), já que não tem inserção especifica para cada pedido, a construção usa a estrtutura
+complexidade O(n), já que não tem inserção especifica para cada pedido, a construção usa a estrutura
 da arvore e só reorganiza os elementos
 invariante: ao iniciar cada iteracao para i, todas as subarvores de indices > i ja sao max heap*/
 void MaxHeapPedidos::construirMaxHeap(const vector<Pedido>& lista) {
